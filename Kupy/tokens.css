@@ -1,0 +1,145 @@
+/* Kupy — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #ffffff; /* Pozadina stranice, headera, kartica i modala. Podrazumevana podloga celog sajta. */
+  --surface-subtle: #f6f7f9; /* Pločica iza slike proizvoda, levi panel hero banera, futer, sažetak porudžbine. Nikad cela sekcija sajta. */
+  --surface-muted: #eef0f3; /* Hover na redovima i čipovima, pozadina čipa kategorije, skeleton dok se slika učitava. */
+  --line: #e3e6ec; /* Tanke linije (1px): ispod headera, između redova u korpi, okvir kartice kad je potreban. Dekorativna, ne nosi značenje. */
+  --line-strong: #80879f; /* Okvir polja za unos, pretrage, stepera i nečekiranih varijanti. 3,57:1 na surface, 3,33:1 na surface-subtle. */
+  --ink: #0e1330; /* Glavni tekst, naslovi, cene, ikonice. 18,2:1 na surface, 17:1 na surface-subtle. Tekst na deal (lime) podlozi. */
+  --ink-secondary: #3a3f5c; /* Sporedni tekst: opisi, labele forme, linkovi u navigaciji. 10,3:1 na surface, 9,6:1 na surface-subtle. */
+  --ink-muted: #5b6180; /* Meta tekst: broj recenzija, pomoćni tekst ispod polja, 'sa PDV-om'. 6,1:1 na surface, 5,3:1 na surface-muted. */
+  --ink-faint: #6b7194; /* Samo stara (precrtana) cena, iz brend palete. 4,8:1 na surface; na surface-subtle 4,4:1, zato staru cenu stavljaj samo na surface. */
+  --brand: #2f5bff; /* Električno plava. Glavno dugme, linkovi, aktivno stanje, fokus prsten. Najviše ~10% ekrana. Kao tekst 5,2:1 na surface, 4,6:1 na brand-soft. */
+  --brand-hover: #2443d6; /* Hover i pritisnuto stanje glavnog dugmeta i linkova. Beli tekst 7,4:1. */
+  --brand-soft: #eef2ff; /* Izabrana varijanta, sporedno dugme, info bedž. Tekst na njemu je brand-hover (6,6:1). */
+  --on-brand: #ffffff; /* Tekst i ikonica na brand i brand-hover podlozi (5,2:1 i 7,4:1). */
+  --deal: #c6ff3d; /* Lime, SAMO akcije i popusti: bedž '-24%', traka akcije. Nikad kao tekst, nikad dugme, nikad veća površina od bedža ili trake. */
+  --on-deal: var(--ink); /* Tekst na deal podlozi (15,4:1). */
+  --success: #0b7a47; /* Rok isporuke i zaliha: 'Stiže za 1–2 dana', 'Na stanju', potvrda porudžbine. Uvek uz ikonicu ili reč. 5,4:1 na surface, 5:1 na surface-subtle. */
+  --success-soft: #e8f6ee; /* Pozadina poruke o uspehu i bedža 'Na stanju'; tekst na njoj je success (4,9:1). */
+  --danger: #c42b2b; /* Greške u formi, 'Nema na stanju', brisanje iz korpe. Uvek uz tekst greške. 5,6:1 na surface. */
+  --focus: var(--brand); /* Fokus prsten tastature: 2px razmak u boji podloge pa 2px brand. 5,2:1 na surface. */
+  --shadow-none: none; /* Podrazumevano: kartice i paneli NEMAJU senku, razdvaja ih prostor ili line. */
+  --shadow-sticky: 0 1px 0 #e3e6ec, 0 4px 12px rgba(14, 19, 48, 0.04); /* Header kad se stranica skroluje. */
+  --shadow-pop: 0 12px 32px rgba(14, 19, 48, 0.14), 0 2px 6px rgba(14, 19, 48, 0.06); /* Samo plutajući slojevi: padajući meni, predlozi pretrage, korpa sa strane. */
+}
+:root {
+  --space-1: 4px; /* Razmak ikonica–tekst u bedžu, cena–stara cena. */
+  --space-2: 8px; /* Razmak ikonica–tekst u dugmetu, između čipova. */
+  --space-3: 12px; /* Razmak naziv–cena na kartici, unutar polja za unos. */
+  --space-4: 16px; /* Razmak između kartica (mobilni), padding kartice i ivica ekrana na mobilnom. */
+  --space-6: 24px; /* Razmak između kartica (desktop), padding panela. */
+  --space-8: 32px; /* Razmak naslov sekcije–sadržaj. */
+  --space-12: 48px; /* Padding hero panela na desktopu, razmak između sekcija (mobilni). */
+  --space-16: 64px; /* Razmak između sekcija na desktopu. */
+  --radius-sm: 6px; /* Bedževi, čekboks, mali čipovi varijanti. */
+  --radius-md: 10px; /* Dugmad, polja za unos, pretraga, kvadratno dugme korpe. */
+  --radius-lg: 14px; /* Pločica slike proizvoda, paneli, sažetak porudžbine. */
+  --radius-xl: 20px; /* Samo hero baner i veliki promo blokovi. */
+  --radius-full: 999px; /* Čipovi kategorija, brojač u korpi, okrugle strelice slajdera. */
+  --font-sans: Inter, "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --text-display: 800 48px/52px var(--font-sans); /* Samo naslov hero banera. Mobilni 32/36. */
+  --text-h1: 700 28px/34px var(--font-sans); /* Naziv proizvoda na stranici proizvoda, naslov stranice. Mobilni 22/28. */
+  --text-h2: 700 24px/30px var(--font-sans); /* Naslov sekcije na početnoj i kategoriji. Mobilni 20/26. */
+  --text-h3: 600 18px/26px var(--font-sans); /* Podnaslov u opisu, naslov kartice u korpi. Mobilni 17/24. */
+  --text-body: 400 16px/26px var(--font-sans); /* Opisi, paragrafi, max 70 znakova u redu. Mobilni 16/24. */
+  --text-card-title: 500 15px/22px var(--font-sans); /* Naziv na kartici proizvoda, najviše 2 reda. Mobilni 14/20. */
+  --text-label: 600 14px/20px var(--font-sans); /* Labele forme i varijanti, linkovi u headeru. */
+  --text-meta: 500 13px/18px var(--font-sans); /* Rok isporuke na kartici, broj recenzija, traka na vrhu. */
+  --text-caption: 400 12px/16px var(--font-sans); /* Najsitniji tekst. Ništa ispod 12px. */
+  --text-price-lg: 800 36px/40px var(--font-sans); /* Cena na stranici proizvoda, tabular-nums, ink. 'RSD' ~60% veličine, 600. Mobilni 28/32. */
+  --text-price: 800 20px/24px var(--font-sans); /* Cena na kartici i u korpi, tabular-nums, ink. Mobilni 18/22. */
+  --text-button: 600 16px/20px var(--font-sans); /* Tekst dugmeta, obična slova (ne VELIKA). */
+  --text-badge: 700 12px/16px var(--font-sans); /* Bedževi: popust, Novo, Na stanju. */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.h1 {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.h2 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.card-title {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.meta {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.price-lg {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.price {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.button {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.badge {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+}

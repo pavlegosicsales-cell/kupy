@@ -1,26 +1,31 @@
+import { ChevronRight } from "lucide-react";
 import { KarticaProizvoda } from "@/components/kartica-proizvoda";
 import type { Proizvod } from "@/lib/proizvodi";
 
 /**
- * Traka proizvoda (kao "Proizvodi u trendu").
- * Telefon: red koji se prevlači prstom (2 kartice u kadru). Tablet i računar: mreža 3 / 4 kolone.
+ * Sekcija proizvoda (Kupy section + grid): bela pozadina, naslov h2, desno "Vidi sve".
+ * Mreža: 4 kolone desktop (24px / 32px), 3 tablet, 2 telefon (12px / 24px).
  */
 export function TrakaProizvoda({ naslov, proizvodi }: { naslov: string; proizvodi: Proizvod[] }) {
   return (
-    <section id="u-trendu" aria-labelledby="traka-naslov" className="mx-auto scroll-mt-28 max-w-[1520px] px-2.5 md:px-4 lg:px-[52px]">
-      <div className="py-8 md:py-10">
-        <h2 id="traka-naslov" className="mb-5 px-1 text-h2 text-tamna md:text-h2-d">
+    <section id="u-trendu" aria-labelledby="traka-naslov" className="mx-auto w-full max-w-[1288px] scroll-mt-32 px-4 md:px-6">
+      <div className="mb-4 flex items-baseline justify-between gap-4 md:mb-6">
+        <h2 id="traka-naslov" className="text-h2 text-ink md:text-h2-d">
           {naslov}
         </h2>
-
-        <ul className="grid snap-x snap-mandatory auto-cols-[calc((100%-0.75rem)/2)] grid-flow-col gap-3 overflow-x-auto pb-1 [scrollbar-width:none] md:snap-none md:grid-flow-row md:auto-cols-auto md:grid-cols-3 md:gap-4 md:overflow-visible md:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
-          {proizvodi.map((p) => (
-            <li key={p.slug} className="snap-start">
-              <KarticaProizvoda p={p} />
-            </li>
-          ))}
-        </ul>
+        <a href="#u-trendu" className="inline-flex items-center gap-1 text-[14px] font-medium text-brand underline-offset-[3px] hover:text-brand-hover hover:underline md:text-[16px]">
+          Vidi sve
+          <ChevronRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
+        </a>
       </div>
+
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-6 md:gap-y-8 lg:grid-cols-4">
+        {proizvodi.map((p) => (
+          <li key={p.slug}>
+            <KarticaProizvoda p={p} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

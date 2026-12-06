@@ -2,51 +2,66 @@
 
 /* Kupy dizajn sistem: boje iz brend lista (brend/kupy-finalni-logo.png) */
 @theme {
-  --color-plava: #2f5bff;
-  --color-plava-tamnija: #1f45e0;
-  --color-tamna: #0e1330;
-  --color-svetla: #eef2ff;
-  --color-limeta: #c6ff3d;
-  --color-limeta-tamnija: #b2ec22;
-  --color-siva: #6b7194;
-  --color-pozadina: #f5f5f5; /* svetlo siva pozadina za deo sa proizvodima */
+  /* Kupy dizajn sistem (Kupy/tokens.css, uputstvo docs/dizajn-sistem.md) */
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f6f7f9; /* pločice slika, hero panel, sažetak, futer; nikad cela sekcija */
+  --color-surface-muted: #eef0f3; /* hover redova i čipova */
+  --color-line: #e3e6ec;
+  --color-line-strong: #80879f; /* okvir polja, stepera, varijanti */
+  --color-ink: #0e1330;
+  --color-ink-secondary: #3a3f5c;
+  --color-ink-muted: #5b6180;
+  --color-ink-faint: #6b7194; /* samo stara cena */
+  --color-brand: #2f5bff; /* samo radnja: glavno dugme, link, fokus; najviše ~10% ekrana */
+  --color-brand-hover: #2443d6;
+  --color-brand-soft: #eef2ff;
+  --color-deal: #c6ff3d; /* samo popust: bedž, ušteda, kvadratić kod Akcija */
+  --color-success: #0b7a47;
+  --color-success-soft: #e8f6ee;
+  --color-danger: #c42b2b;
 
-  /* tokeni koje koriste shadcn / fumadocs komponente (banner.tsx) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --shadow-sticky: 0 1px 0 #e3e6ec, 0 4px 12px rgba(14, 19, 48, 0.04);
+  --shadow-pop: 0 12px 32px rgba(14, 19, 48, 0.14), 0 2px 6px rgba(14, 19, 48, 0.06);
+
+  /* stara imena, ostavljena kao prečice na nove vrednosti */
+  --color-plava: var(--color-brand);
+  --color-plava-tamnija: var(--color-brand-hover);
+  --color-tamna: var(--color-ink);
+  --color-svetla: var(--color-brand-soft);
+  --color-limeta: var(--color-deal);
+  --color-siva: var(--color-ink-faint);
+  --color-pozadina: var(--color-surface-subtle);
+
+  /* tokeni koje koriste shadcn / fumadocs komponente */
   --color-background: #ffffff;
   --color-foreground: #0e1330;
   --color-primary: #2f5bff;
   --color-primary-foreground: #ffffff;
-  --color-secondary: #eef2ff;
-  --color-secondary-foreground: #0e1330;
-  --color-accent: #eef2ff;
-  --color-accent-foreground: #0e1330;
-  --color-destructive: #e5373f;
-  --color-destructive-foreground: #ffffff;
-  --color-input: #d6ddf5;
   --color-ring: #2f5bff;
-  --color-fd-background: #0e1330;
-  --color-fd-secondary: #eef2ff;
-  --color-fd-muted-foreground: #ffffff;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* Tipografska skala (Kupy tipografija, 04.12.2026). Bez sufiksa = telefon, "-d" = desktop. */
   --text-display: 32px;
   --text-display--line-height: 36px;
-  --text-display--letter-spacing: -0.02em;
+  --text-display--letter-spacing: -0.025em;
   --text-display--font-weight: 800;
   --text-display-d: 48px;
   --text-display-d--line-height: 52px;
-  --text-display-d--letter-spacing: -0.02em;
+  --text-display-d--letter-spacing: -0.025em;
   --text-display-d--font-weight: 800;
 
   --text-h1: 22px;
   --text-h1--line-height: 28px;
-  --text-h1--letter-spacing: -0.01em;
+  --text-h1--letter-spacing: -0.015em;
   --text-h1--font-weight: 700;
   --text-h1-d: 28px;
   --text-h1-d--line-height: 34px;
-  --text-h1-d--letter-spacing: -0.01em;
+  --text-h1-d--letter-spacing: -0.015em;
   --text-h1-d--font-weight: 700;
 
   --text-h2: 20px;
@@ -83,21 +98,21 @@
   --text-price-lg--font-weight: 800;
   --text-price-lg-d: 36px;
   --text-price-lg-d--line-height: 40px;
-  --text-price-lg-d--letter-spacing: -0.01em;
+  --text-price-lg-d--letter-spacing: -0.02em;
   --text-price-lg-d--font-weight: 800;
 
-  --text-price: 21px;
-  --text-price--line-height: 26px;
+  --text-price: 18px;
+  --text-price--line-height: 22px;
   --text-price--letter-spacing: -0.01em;
   --text-price--font-weight: 800;
-  --text-price-d: 24px;
-  --text-price-d--line-height: 30px;
+  --text-price-d: 20px;
+  --text-price-d--line-height: 24px;
   --text-price-d--letter-spacing: -0.01em;
   --text-price-d--font-weight: 800;
 
   --text-button: 16px;
   --text-button--line-height: 20px;
-  --text-button--font-weight: 700;
+  --text-button--font-weight: 600;
 
   --text-meta: 13px;
   --text-meta--line-height: 18px;
@@ -115,18 +130,19 @@
   }
 
   body {
-    background: var(--color-background);
-    color: var(--color-foreground);
+    background: var(--color-surface);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    font-feature-settings: "cv11" 1, "ss01" 1;
   }
 
   ::selection {
-    background: var(--color-limeta);
-    color: var(--color-tamna);
+    background: var(--color-brand-soft);
+    color: var(--color-ink);
   }
 
-  :focus-visible {
-    outline: 2px solid var(--color-plava);
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
 }

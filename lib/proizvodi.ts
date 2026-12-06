@@ -2,6 +2,7 @@
  * PRIMERI PROIZVODA za traku "Proizvodi u trendu": izmišljeni nazivi, cene i opcije, po jedan iz svake
  * planirane kategorije za start (kontekst/kupy-profil-proizvoda.json, product_categories.launch).
  * Slike: public/proizvodi/<slug>.jpg (Unsplash, privremeno, dok ne slikamo pravu robu).
+ * Bušilica i slušalice: ilustracije iz dizajn sistema (public/ilustracije), jer su fotke nosile tuđi brend.
  */
 export type Vrednost = {
   oznaka: string;
@@ -24,6 +25,8 @@ export type Proizvod = {
   slika: string;
   /** tačka fokusa kad se slika seče na kvadrat (CSS object-position) */
   fokus?: string;
+  /** neutralna ilustracija umesto fotke (fotka je imala tuđi brend); na slici piše "Primer" */
+  primer?: boolean;
   opcije?: Opcija[];
 };
 
@@ -42,7 +45,7 @@ export const uTrendu: Proizvod[] = [
   },
   {
     slug: "busilica-odvijac", naziv: "Akumulatorska bušilica-odvijač 12 V, 2 baterije", kategorija: "Alat i auto oprema",
-    cena: 4990, staraCena: 6490, slika: s("busilica-odvijac"),
+    cena: 4990, staraCena: 6490, slika: "/ilustracije/busilica-odvijac.svg", primer: true,
   },
   {
     slug: "prostirka-za-jogu", naziv: "Prostirka za jogu 6 mm, protiv klizanja", kategorija: "Sport i rekreacija",
@@ -55,7 +58,7 @@ export const uTrendu: Proizvod[] = [
   },
   {
     slug: "bezicne-bubice", naziv: "Bežične bubice sa futrolom, 30 h baterije", kategorija: "Telefon i oprema",
-    cena: 2490, staraCena: 3290, slika: s("bezicne-bubice"),
+    cena: 2490, staraCena: 3290, slika: "/ilustracije/bezicne-bubice.svg", primer: true,
     opcije: [{ naziv: "Boja", vrednosti: [{ oznaka: "Bela", boja: "#ffffff" }, { oznaka: "Crna", boja: "#1d1f24" }] }],
   },
   {

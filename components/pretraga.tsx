@@ -1,76 +1,27 @@
-"use client";
-
-import { useId, useState } from "react";
 import { Search } from "lucide-react";
-import { BorderBeam } from "@/components/ui/border-beam-search";
 import { cn } from "@/lib/utils";
 
 /*
- * Pretraga: svetla traka, tanak "ice" snop kruži po ivici dok traka miruje.
- * Fokus (200 ms, ease-out): snop staje, traka pobeli, dobije plavu ivicu i blag plavi oreol.
+ * Pretraga (Kupy Search): 44px, radius 10, lupa levo u polju, bez okruglog dugmeta.
+ * Mirno: surface-subtle bez okvira. Hover: okvir line. Fokus: belo, okvir ink, prsten 3px brand-soft.
+ * Font 16px (manje zumira iPhone).
  */
 export function Pretraga({ className }: { className?: string }) {
-  const id = useId();
-  const [aktivna, setAktivna] = useState(false);
-
   return (
-    <form
-      action="/pretraga"
-      role="search"
-      className={cn("min-w-0", className)}
-      onFocus={() => setAktivna(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setAktivna(false);
-      }}
-    >
-      <label htmlFor={id} className="sr-only">
-        Pretraži proizvode
+    <form action="/pretraga" role="search" className={cn("relative min-w-0", className)}>
+      <label className="relative block">
+        <span className="sr-only">Pretraži proizvode</span>
+        <Search className="pointer-events-none absolute left-3.5 top-3 size-5 text-ink-secondary" strokeWidth={1.75} aria-hidden="true" />
+        <input
+          type="search"
+          name="q"
+          placeholder="Šta tražiš?"
+          autoComplete="off"
+          spellCheck={false}
+          enterKeyHint="search"
+          className="h-11 w-full rounded-[10px] border border-transparent bg-surface-subtle pl-11 pr-4 text-[16px] text-ink outline-none transition-[background-color,border-color,box-shadow] duration-150 ease-out placeholder:text-ink-muted hover:border-line focus:border-ink focus:bg-surface focus:shadow-[0_0_0_3px_var(--color-brand-soft)] [&::-webkit-search-cancel-button]:hidden"
+        />
       </label>
-
-      <BorderBeam
-        size="md"
-        colorVariant="ice"
-        theme="light"
-        duration={3.1}
-        borderRadius={20}
-        glowSize={0.6}
-        saturation={1.6}
-        active={!aktivna}
-        strength={aktivna ? 0 : 1}
-        className={cn(
-          "rounded-[20px] transition-shadow duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
-          aktivna
-            ? "shadow-[0_0_0_4px_rgba(47,91,255,0.12),0_8px_24px_-10px_rgba(47,91,255,0.4)]"
-            : "shadow-[0_0_0_0_rgba(47,91,255,0),0_8px_24px_-10px_rgba(47,91,255,0)]",
-        )}
-      >
-        <div
-          className={cn(
-            "flex h-10 items-center gap-2 rounded-[20px] pl-4 pr-1",
-            "transition-[background-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
-            aktivna
-              ? "bg-white shadow-[inset_0_0_0_1.5px_#2F5BFF]"
-              : "bg-svetla shadow-[inset_0_0_0_1.5px_rgba(47,91,255,0)]",
-          )}
-        >
-          <input
-            id={id}
-            name="q"
-            type="search"
-            autoComplete="off"
-            spellCheck={false}
-            placeholder="Šta tražiš?"
-            className="h-full w-full min-w-0 bg-transparent text-[16px] text-tamna [@media(pointer:fine)]:text-[14px] outline-none placeholder:text-siva focus:outline-none focus-visible:outline-none [&::-webkit-search-cancel-button]:hidden"
-          />
-          <button
-            type="submit"
-            aria-label="Traži"
-            className="grid size-8 shrink-0 place-items-center rounded-full bg-plava text-white transition-[background-color,transform] duration-150 ease-out hover:bg-plava-tamnija active:scale-[0.95]"
-          >
-            <Search className="size-4" aria-hidden="true" />
-          </button>
-        </div>
-      </BorderBeam>
     </form>
   );
 }

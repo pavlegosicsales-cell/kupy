@@ -1,0 +1,252 @@
+{
+  "manifestVersion": 3,
+  "name": "Kupy",
+  "namespace": "Kupy",
+  "files": [
+    "assets/Logos/README.md",
+    "components/AnnouncementBar/README.md",
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/CartDrawer/README.md",
+    "components/CartPage/README.md",
+    "components/CategoryChips/README.md",
+    "components/CategoryPage/README.md",
+    "components/Checkout/README.md",
+    "components/Footer/README.md",
+    "components/FormField/README.md",
+    "components/Header/README.md",
+    "components/HomeMobile/README.md",
+    "components/HomePage/README.md",
+    "components/OptionsDrawer/README.md",
+    "components/OrderConfirmation/README.md",
+    "components/OrderSummary/README.md",
+    "components/Price/README.md",
+    "components/ProductCard/README.md",
+    "components/ProductMobile/README.md",
+    "components/ProductPage/README.md",
+    "components/PromoBanner/README.md",
+    "components/QuantityStepper/README.md",
+    "components/QuickView/README.md",
+    "components/Rating/README.md",
+    "components/Search/README.md",
+    "components/SignIn/README.md",
+    "components/TrustStrip/README.md",
+    "components/VariantPicker/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "AnnouncementBar",
+      "group": "Navigacija",
+      "summary": "Tanka traka iznad headera sa tri obećanja; puna boja ink, bez gradijenta i sjaja."
+    },
+    {
+      "name": "Badge",
+      "group": "Oznake",
+      "summary": "Mala pravougaona oznaka (24px, radius-sm, 12px 700) u gornjem levom uglu slike ili pored naslova."
+    },
+    {
+      "name": "Button",
+      "group": "Akcije",
+      "summary": "Pravougaona dugmad sa radius-md (10px), nikad pilula; tekst 16px 600, obična slova, glagol + ishod."
+    },
+    {
+      "name": "CartDrawer",
+      "group": "Slojevi",
+      "summary": "Bočna korpa koja se otvori posle \"Dodaj u korpu\" i na klik na Korpu u headeru: kupac odmah vidi šta je dodato, ukupno i dalje.",
+      "page": true
+    },
+    {
+      "name": "CartPage",
+      "group": "Korpa i porudžbina",
+      "summary": "Stranica korpe: stavke levo, pregled porudžbine desno (zalepljen pri skrolu), predlozi ispod stavki.",
+      "page": true
+    },
+    {
+      "name": "CategoryChips",
+      "group": "Početna",
+      "summary": "Red pilula sa kategorijama ispod hero banera i kao brzi filter na stranici kategorije."
+    },
+    {
+      "name": "CategoryPage",
+      "group": "Primeri stranica",
+      "summary": "Lista kategorije: filteri levo (240px), aktivni filteri kao čipovi iznad mreže, sortiranje desno od naslova, mreža 3 kolone.",
+      "page": true
+    },
+    {
+      "name": "Checkout",
+      "group": "Korpa i porudžbina",
+      "summary": "Porudžbina na jednoj stranici, bez registracije: adresa i telefon, način plaćanja, sažetak sa dugmetom desno.",
+      "page": true
+    },
+    {
+      "name": "Footer",
+      "group": "Navigacija",
+      "summary": "Tamni futer (ink) sa četiri obećanja gore, kolonama linkova, prijavom za Viber akcije i podacima firme dole."
+    },
+    {
+      "name": "FormField",
+      "group": "Porudžbina",
+      "summary": "Polja za kupovinu bez registracije: labela iznad, polje 48px sa okvirom line-strong, pomoćni tekst ispod."
+    },
+    {
+      "name": "Header",
+      "group": "Navigacija",
+      "summary": "Beli header od 72px: logo, tri linka, pretraga, nalog i korpa; odvojen od sadržaja samo linijom line."
+    },
+    {
+      "name": "HomeMobile",
+      "group": "Primeri stranica",
+      "summary": "Primer početne na telefonu (390px): traka sa jednom porukom, header 56px, pretraga u drugom redu, hero sa slikom gore, čipovi koji se skroluju, 2×2 obećanja i…",
+      "page": true
+    },
+    {
+      "name": "HomePage",
+      "group": "Primeri stranica",
+      "summary": "Primer početne strane na desktopu: isti raspored kao na kupy.vercel.app (traka, header, hero, proizvodi), sa novim izgledom elemenata.",
+      "page": true
+    },
+    {
+      "name": "OptionsDrawer",
+      "group": "Slojevi",
+      "summary": "Bočni panel sa desne strane kad proizvod ima varijante, a kupac klikne dugme korpe na kartici; širina 440px, preko stranice zatamnjene sa 48% ink.",
+      "page": true
+    },
+    {
+      "name": "OrderConfirmation",
+      "group": "Korpa i porudžbina",
+      "summary": "Stranica posle porudžbine: mirna potvrda, broj porudžbine, šta se dalje dešava i tačan iznos za kurira.",
+      "page": true
+    },
+    {
+      "name": "OrderSummary",
+      "group": "Porudžbina",
+      "summary": "Sažetak u korpi i na porudžbini: surface-subtle panel, redovi stavki, ukupno 24px 800, napomena o konačnoj ceni i Primary dugme."
+    },
+    {
+      "name": "Price",
+      "group": "Oznake",
+      "summary": "Cena je uvek ink, 800, tabularne cifre, sa tačkom za hiljade i nedeljivim razmakom pre \"RSD\"."
+    },
+    {
+      "name": "ProductCard",
+      "group": "Proizvod",
+      "summary": "Kartica bez okvira i senke: kvadratna slika na surface-subtle sa radius-lg, pa naziv, cena, dugme korpe i rok isporuke."
+    },
+    {
+      "name": "ProductMobile",
+      "group": "Primeri stranica",
+      "summary": "Stranica proizvoda na telefonu: galerija celom širinom (prevlačenje, brojač \"1 / 5\"), sve odluke odmah ispod, detalji u harmonici, a cena i dugme uvek zaleplje…",
+      "page": true
+    },
+    {
+      "name": "ProductPage",
+      "group": "Primeri stranica",
+      "summary": "Stranica proizvoda: galerija levo (zalepljena pri skrolu), sve za odluku desno iznad prevoja, pa ispod \"Često se kupuje zajedno\", opis i specifikacije, recenzi…",
+      "page": true
+    },
+    {
+      "name": "PromoBanner",
+      "group": "Početna",
+      "summary": "Hero na istom mestu i iste veličine kao sada (tekst levo, slika desno, strelice i tačke), ali na mirnoj surface-subtle podlozi umesto pune plave."
+    },
+    {
+      "name": "QuantityStepper",
+      "group": "Proizvod",
+      "summary": "Polje količine sa − i +: 48px na stranici proizvoda (stoji pored Primary dugmeta), 36px u korpi."
+    },
+    {
+      "name": "QuickView",
+      "group": "Slojevi",
+      "summary": "Brzi pregled proizvoda u prozoru preko stranice, bez napuštanja liste: galerija levo, cena, varijante i dugme desno.",
+      "page": true
+    },
+    {
+      "name": "Rating",
+      "group": "Proizvod",
+      "summary": "Zvezdice 14px u ink (ne žute), ocena sa zarezom (\"4,6\") i broj recenzija u ink-muted."
+    },
+    {
+      "name": "Search",
+      "group": "Navigacija",
+      "summary": "Pretraga je najvažnije polje na sajtu: 44px, radius-md, lupa levo, placeholder \"Šta tražiš?\"."
+    },
+    {
+      "name": "SignIn",
+      "group": "Slojevi",
+      "summary": "Prijava u prozoru, telefonom i kodom (Viber ili SMS), bez lozinke; Google i email kao druga opcija.",
+      "page": true
+    },
+    {
+      "name": "TrustStrip",
+      "group": "Početna",
+      "summary": "Četiri obećanja u jednom redu sa okvirom line, ikonica 24px ink, naslov label, opis meta u ink-muted."
+    },
+    {
+      "name": "VariantPicker",
+      "group": "Proizvod",
+      "summary": "Izbor boje (krugovi 44px) i veličine (pravougaonici 44px), labela iznad sa izabranom vrednošću."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "kupy-logo-svetla-podloga.png",
+        "kupy-logo-tamna-podloga.png",
+        "kupy-ikonica.svg",
+        "kupy-ikonica-512.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/kupy-logo-svetla-podloga.png",
+          "id": "4aedc1545bd6f1a536335537c3483b09"
+        },
+        {
+          "path": "assets/Logos/kupy-logo-tamna-podloga.png",
+          "id": "7a848e56bd5a6f76ce15a4baad2a54dd"
+        },
+        {
+          "path": "assets/Logos/kupy-ikonica.svg",
+          "id": "adb7abca8e09769615043731040217df"
+        },
+        {
+          "path": "assets/Logos/kupy-ikonica-512.png",
+          "id": "2dbfcf86957fb2ca22a73cf21ef92a8f"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Logos/kupy-ikonica-512.png": {
+        "store": "blob",
+        "id": "2dbfcf86957fb2ca22a73cf21ef92a8f",
+        "bytes": 30696,
+        "type": "image/png"
+      },
+      "assets/Logos/kupy-ikonica.svg": {
+        "store": "blob",
+        "id": "adb7abca8e09769615043731040217df",
+        "bytes": 8221,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/kupy-logo-svetla-podloga.png": {
+        "store": "blob",
+        "id": "4aedc1545bd6f1a536335537c3483b09",
+        "bytes": 71684,
+        "type": "image/png"
+      },
+      "assets/Logos/kupy-logo-tamna-podloga.png": {
+        "store": "blob",
+        "id": "7a848e56bd5a6f76ce15a4baad2a54dd",
+        "bytes": 68937,
+        "type": "image/png"
+      }
+    },
+    "blobBytesUsed": 179538
+  }
+}

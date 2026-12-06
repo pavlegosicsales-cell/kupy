@@ -1,15 +1,14 @@
 import { cn } from "@/lib/utils";
 
-/** Znak: paket iz kontejnera (izometrijska kutija sa trakom) u plavom kvadratu. */
+/** Znak "Paket" (Kupy/assets/Logos/kupy-ikonica.svg): izometrijska kutija sa trakom u plavom kvadratu. Boje se ne menjaju. */
 export function KupyZnak({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
-      <rect width="100" height="100" rx="26" fill="#2F5BFF" />
-      <polygon points="50,20 81,35.5 50,51 19,35.5" fill="#C6FF3D" />
-      <polygon points="19,35.5 50,51 50,84 19,68.5" fill="#FFFFFF" />
-      <polygon points="50,51 81,35.5 81,68.5 50,84" fill="#C9D3FF" />
-      <polygon points="38.2,25.9 41.9,24 72.9,39.5 69.2,41.4" fill="#2F5BFF" />
-      <polygon points="69.2,41.4 72.9,39.5 72.9,48.5 69.2,50.4" fill="#2F5BFF" />
+    <svg viewBox="0 0 144 144" className={className} aria-hidden="true">
+      <rect width="144" height="144" rx="38" fill="#2F5BFF" />
+      <path d="M72 22 L118 46 L72 70 L26 46 Z" fill="#C6FF3D" />
+      <path d="M26 46 L72 70 V122 L26 98 Z" fill="#FFFFFF" />
+      <path d="M118 46 L72 70 V122 L118 98 Z" fill="#C9D5FF" />
+      <path d="M49 34 L95 58 V74" stroke="#2F5BFF" strokeWidth="7" fill="none" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -26,15 +25,15 @@ export function KupyLogo({
 }) {
   return (
     <span className={cn("inline-flex items-center", mali ? "gap-1.5" : "gap-2", className)}>
-      <KupyZnak className={mali ? "size-7" : "size-9"} />
+      <KupyZnak className={mali ? "size-[30px]" : "size-9"} />
       <span
         className={cn(
-          mali ? "text-[1.375rem]" : "text-[1.75rem]",
+          mali ? "text-[26px]" : "text-[1.75rem]",
           "leading-none font-extrabold tracking-[-0.04em]",
           tamnaPodloga ? "text-white" : "text-tamna",
         )}
       >
-        kup<span className={tamnaPodloga ? "text-limeta" : "text-plava"}>y</span>
+        kup<span className={tamnaPodloga ? "text-deal" : "text-brand"}>y</span>
       </span>
     </span>
   );

@@ -1,0 +1,50 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Kupy</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .brand { fill:var(--brand); }
+  .deep { fill:var(--ink); }
+  .deal { fill:var(--deal); }
+  .soft { fill:var(--brand-soft); }
+  .sub { fill:var(--surface-muted); }
+  .lg { rx:var(--radius-lg); }
+  .xl { rx:var(--radius-xl); }
+  .words { position:absolute; left:var(--space-12); bottom:var(--space-12); max-width:440px; }
+  .name { margin:0; font-size:120px; line-height:.9; font-weight:800; letter-spacing:-.05em; color:var(--ink); }
+  .tag { margin:var(--space-3) 0 0 6px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      brand 176x256 bled off the top (the primary, largest) · ink 176x144 · deal 80x80 (lime only ever means a deal, kept small but present: it is the logo's lid) · surface-muted 112x232 bled off the right edge as relief
+  arrangement one tall brand slab with satellites, bottoms on one line space-6 above the edge, space-4 gutters
+  pattern     parcel tape, from the logo (an isometric box with a tape stripe): three space-6-wide tape bands crossing the blocks, brand-soft on brand, deal on ink, ink on deal
+  scales      sides in space-4 multiples; gutters space-4; tape width space-6; corners radius-lg, the slab radius-xl
+-->
+<rect class="brand xl" x="24" y="-24" width="176" height="288" rx="20"/>
+<rect class="soft" x="100" y="-24" width="24" height="288"/>
+<rect class="deal lg" x="216" y="24" width="80" height="80" rx="14"/>
+<rect class="deep" x="244" y="24" width="24" height="80"/>
+<rect class="deep lg" x="216" y="120" width="176" height="144" rx="14"/>
+<rect class="deal" x="292" y="120" width="24" height="144"/>
+<rect class="sub lg" x="408" y="32" width="112" height="232" rx="14"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Kupy</h1>
+<p class="tag">Kineske cene, srpska dostava. Mirno, uredno, bez trikova.</p>
+</div>
+</div>
+</body>
+</html>

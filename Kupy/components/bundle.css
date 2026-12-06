@@ -1,0 +1,336 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* Kupy — komponente. Sve vrednosti dolaze iz tokens.css (var(--…)). Prefiks k- */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: var(--surface); -webkit-font-smoothing: antialiased; font-feature-settings: "cv11" 1, "ss01" 1; }
+.k-pad { padding: var(--space-6); }
+.k-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.k-stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.k-ico { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.k-ico-sm { width: 16px; height: 16px; }
+.k-num { font-variant-numeric: tabular-nums; }
+:where(a, button, input, select, [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Traka na vrhu */
+.k-topbar { background: var(--ink); color: #fff; font-size: 13px; line-height: 18px; font-weight: 500; }
+.k-topbar-in { display: flex; justify-content: center; gap: var(--space-6); padding: 7px var(--space-4); }
+.k-topbar-item { display: inline-flex; align-items: center; gap: 6px; opacity: .92; white-space: nowrap; }
+.k-topbar-item .k-ico { width: 15px; height: 15px; }
+
+/* Header */
+.k-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.k-header-in { display: flex; align-items: center; gap: var(--space-6); height: 72px; padding: 0 var(--space-6); }
+.k-logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 26px; letter-spacing: -0.04em; }
+.k-logo svg { width: 30px; height: 30px; }
+.k-logo b { color: var(--brand); font-weight: 800; }
+.k-nav { display: flex; gap: var(--space-6); }
+.k-nav a { font-size: 15px; font-weight: 500; color: var(--ink-secondary); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+.k-nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.k-nav a.is-deal::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--deal); box-shadow: inset 0 0 0 1px rgba(14,19,48,.25); margin-right: 6px; vertical-align: 1px; }
+.k-head-actions { display: flex; gap: var(--space-2); margin-left: auto; }
+.k-head-btn { position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 56px; padding: 6px 8px; border-radius: var(--radius-md); color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 500; }
+.k-head-btn:hover { background: var(--surface-muted); }
+.k-head-btn .k-ico { width: 22px; height: 22px; }
+.k-count { position: absolute; top: 2px; left: 50%; margin-left: 4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--radius-full); background: var(--ink); color: #fff; font-size: 11px; line-height: 18px; font-weight: 700; text-align: center; border: 2px solid var(--surface); box-sizing: content-box; }
+
+/* Pretraga */
+.k-search { position: relative; display: block; flex: 1; max-width: 560px; }
+.k-search input { width: 100%; height: 44px; padding: 0 var(--space-4) 0 44px; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface-subtle); border: 1px solid transparent; border-radius: var(--radius-md); outline: none; }
+.k-search input::placeholder { color: var(--ink-muted); }
+.k-search input:hover { border-color: var(--line); }
+.k-search input:focus { background: var(--surface); border-color: var(--ink); box-shadow: 0 0 0 3px var(--brand-soft); }
+.k-search .k-ico { position: absolute; left: 14px; top: 12px; color: var(--ink-secondary); }
+
+/* Dugmad */
+.k-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 48px; padding: 0 22px; font: inherit; font-size: 16px; line-height: 20px; font-weight: 600; border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color .15s, border-color .15s, color .15s; }
+.k-btn-primary { background: var(--brand); color: var(--on-brand); }
+.k-btn-primary:hover { background: var(--brand-hover); }
+.k-btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.k-btn-secondary:hover { border-color: var(--ink); }
+.k-btn-soft { background: var(--brand-soft); color: var(--brand-hover); }
+.k-btn-soft:hover { background: #e2e8ff; }
+.k-btn-ghost { background: transparent; color: var(--ink); padding: 0 12px; }
+.k-btn-ghost:hover { background: var(--surface-muted); }
+.k-btn-sm { height: 40px; padding: 0 16px; font-size: 15px; }
+.k-btn-block { width: 100%; }
+.k-btn[disabled] { background: var(--surface-muted); color: var(--ink-muted); border-color: transparent; cursor: not-allowed; }
+.k-iconbtn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.k-iconbtn:hover { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.k-iconbtn.is-added { background: var(--success); border-color: var(--success); color: #fff; }
+.k-link { color: var(--brand); font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.k-link:hover { color: var(--brand-hover); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Bedževi */
+.k-badge { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: var(--radius-sm); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+.k-badge-deal { background: var(--deal); color: var(--on-deal); }
+.k-badge-new { background: var(--ink); color: #fff; }
+.k-badge-stock { background: var(--success-soft); color: var(--success); }
+.k-badge-info { background: var(--brand-soft); color: var(--brand-hover); }
+.k-badge-neutral { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* Cena */
+.k-price { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: var(--space-2); font-variant-numeric: tabular-nums; }
+.k-price-now { font-size: 20px; line-height: 24px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+.k-price-now small { font-size: 12px; font-weight: 600; letter-spacing: 0; margin-left: 2px; }
+.k-price-old { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink-faint); text-decoration: line-through; white-space: nowrap; }
+.k-price-lg .k-price-now { font-size: 36px; line-height: 40px; letter-spacing: -0.02em; }
+.k-price-lg .k-price-now small { font-size: 20px; }
+.k-price-lg .k-price-old { font-size: 16px; line-height: 22px; }
+.k-price-save { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink); background: var(--deal); padding: 1px 6px; border-radius: 4px; }
+.k-price-note { width: 100%; font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+
+/* Isporuka (rok) */
+.k-eta { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--success); }
+.k-eta .k-ico { width: 16px; height: 16px; }
+
+/* Kartica proizvoda */
+.k-card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); text-decoration: none; color: inherit; }
+.k-card-media { position: relative; aspect-ratio: 1 / 1; border-radius: var(--radius-lg); background: var(--surface-subtle); overflow: hidden; }
+.k-card-media > svg, .k-card-media > img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .3s ease; }
+.k-card:hover .k-card-media > svg, .k-card:hover .k-card-media > img { transform: scale(1.03); }
+.k-card-media .k-badge { position: absolute; top: 10px; left: 10px; }
+.k-card-body { display: flex; flex-direction: column; gap: 6px; padding: 0 2px; }
+.k-card-title { margin: 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 44px; }
+.k-card:hover .k-card-title { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.k-card-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-2); }
+
+/* Sekcija */
+.k-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
+.k-section-head h2 { margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.01em; }
+.k-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8) var(--space-6); }
+
+/* Hero */
+.k-hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--radius-xl); overflow: hidden; background: var(--surface-subtle); min-height: 326px; }
+.k-hero-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--space-4); padding: var(--space-12); }
+.k-hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--success); }
+.k-hero h1 { margin: 0; font-size: 48px; line-height: 52px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); }
+.k-hero h1 span { color: var(--brand); }
+.k-hero p { margin: 0; max-width: 40ch; font-size: 17px; line-height: 26px; color: var(--ink-secondary); }
+.k-hero-cta { display: flex; gap: var(--space-3); align-items: center; margin-top: var(--space-2); }
+.k-hero-media { position: relative; background: #e9ecf1; }
+.k-hero-media > svg, .k-hero-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.k-hero-nav { position: absolute; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 8px; }
+.k-hero-arrow { width: 40px; height: 40px; border-radius: var(--radius-full); border: 0; background: rgba(255,255,255,.92); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.k-hero-arrow:hover { background: #fff; }
+.k-hero-count { font-size: 13px; font-weight: 600; color: var(--ink); background: rgba(255,255,255,.92); height: 40px; padding: 0 14px; border-radius: var(--radius-full); display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
+.k-dots { display: flex; justify-content: center; gap: 6px; margin-top: var(--space-4); }
+.k-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--line-strong); opacity: .5; }
+.k-dots i.is-on { width: 20px; background: var(--ink); opacity: 1; }
+
+/* Traka poverenja */
+.k-trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.k-trust-item { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4) var(--space-6); }
+.k-trust-item + .k-trust-item { border-left: 1px solid var(--line); }
+.k-trust-item .k-ico { width: 24px; height: 24px; color: var(--ink); margin-top: 1px; }
+.k-trust-item b { display: block; font-size: 14px; line-height: 20px; font-weight: 600; }
+.k-trust-item span { display: block; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+
+/* Čipovi kategorija */
+.k-chips { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.k-chip { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 6px; border-radius: var(--radius-full); background: var(--surface-subtle); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+.k-chip-img { width: 28px; height: 28px; border-radius: var(--radius-full); background: var(--surface); display: grid; place-items: center; color: var(--ink-secondary); }
+.k-chip-img .k-ico { width: 16px; height: 16px; }
+.k-chip:hover { background: var(--surface-muted); }
+.k-chip.is-on { background: var(--ink); color: #fff; }
+.k-chip.is-on .k-chip-img { background: rgba(255,255,255,.14); color: #fff; }
+
+/* Varijante */
+.k-variant-label { font-size: 14px; line-height: 20px; font-weight: 600; margin: 0 0 var(--space-2); }
+.k-variant-label span { font-weight: 400; color: var(--ink-secondary); }
+.k-variants { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.k-variant { min-width: 48px; height: 44px; padding: 0 14px; border-radius: var(--radius-md); border: 1px solid var(--line-strong); background: var(--surface); font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); cursor: pointer; }
+.k-variant:hover { border-color: var(--ink); }
+.k-variant.is-on { border: 2px solid var(--ink); padding: 0 13px; font-weight: 600; }
+.k-variant[disabled] { color: var(--ink-muted); background: var(--surface-subtle); border-style: dashed; text-decoration: line-through; cursor: not-allowed; }
+.k-swatch { width: 44px; height: 44px; border-radius: var(--radius-full); border: 1px solid var(--line-strong); padding: 3px; background: var(--surface); cursor: pointer; }
+.k-swatch i { display: block; width: 100%; height: 100%; border-radius: inherit; }
+.k-swatch.is-on { border: 2px solid var(--ink); padding: 2px; }
+
+/* Količina */
+.k-qty { display: inline-flex; align-items: center; height: 48px; border: 1px solid var(--line-strong); border-radius: var(--radius-md); }
+.k-qty button { width: 44px; height: 100%; border: 0; background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; border-radius: var(--radius-md); }
+.k-qty button:hover { background: var(--surface-muted); }
+.k-qty button[disabled] { color: var(--line-strong); cursor: not-allowed; background: none; }
+.k-qty output { min-width: 32px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.k-qty-sm { height: 36px; } .k-qty-sm button { width: 34px; }
+
+/* Ocena */
+.k-rating { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.k-stars { display: inline-flex; gap: 1px; color: var(--ink); }
+.k-stars svg { width: 14px; height: 14px; }
+.k-rating b { color: var(--ink); font-weight: 600; }
+
+/* Forma */
+.k-field { display: flex; flex-direction: column; gap: 6px; }
+.k-field label { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.k-input { height: 48px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-md); outline: none; width: 100%; }
+.k-input::placeholder { color: var(--ink-muted); }
+.k-input:hover { border-color: var(--ink-secondary); }
+.k-input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px var(--brand-soft); }
+.k-field-hint { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.k-field.is-error .k-input { border-color: var(--danger); }
+.k-field.is-error .k-field-hint { color: var(--danger); display: flex; gap: 6px; align-items: center; }
+.k-radio { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-md); cursor: pointer; }
+.k-radio.is-on { border: 2px solid var(--ink); padding: 15px; }
+.k-radio-dot { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--line-strong); flex: none; margin-top: 1px; display: grid; place-items: center; }
+.k-radio.is-on .k-radio-dot { border: 6px solid var(--ink); }
+.k-radio b { display: block; font-size: 15px; line-height: 22px; font-weight: 600; }
+.k-radio span { display: block; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+
+/* Sažetak porudžbine */
+.k-summary { background: var(--surface-subtle); border-radius: var(--radius-lg); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); }
+.k-summary h3 { margin: 0 0 var(--space-1); font-size: 18px; line-height: 26px; font-weight: 600; }
+.k-sum-row { display: flex; justify-content: space-between; font-size: 15px; line-height: 22px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+.k-sum-row b { color: var(--ink); font-weight: 600; }
+.k-sum-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--space-3); border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.k-sum-total span { font-size: 16px; font-weight: 600; }
+.k-sum-total b { font-size: 24px; line-height: 30px; font-weight: 800; letter-spacing: -0.01em; }
+.k-sum-note { display: flex; gap: 8px; font-size: 13px; line-height: 18px; color: var(--ink-secondary); }
+.k-sum-note .k-ico { width: 16px; height: 16px; color: var(--success); margin-top: 1px; }
+
+/* Blok poverenja na proizvodu */
+.k-assure { border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.k-assure-row { display: flex; gap: var(--space-3); align-items: flex-start; padding: 14px var(--space-4); font-size: 14px; line-height: 20px; color: var(--ink-secondary); }
+.k-assure-row + .k-assure-row { border-top: 1px solid var(--line); }
+.k-assure-row .k-ico { color: var(--ink); margin-top: 0; }
+.k-assure-row b { color: var(--ink); font-weight: 600; }
+.k-assure-row .is-green { color: var(--success); font-weight: 600; }
+
+/* Primer oznaka */
+.k-sample { position: absolute; right: 10px; bottom: 10px; font-size: 11px; font-weight: 600; color: var(--ink-muted); background: rgba(255,255,255,.85); padding: 2px 6px; border-radius: 4px; }
+
+/* ===== v2: slojevi, korpa, porudžbina, futer ===== */
+.k-overlay { position: absolute; inset: 0; background: rgba(14, 19, 48, 0.48); }
+.k-drawer { position: absolute; top: 0; right: 0; bottom: 0; width: 440px; max-width: 100%; background: var(--surface); box-shadow: var(--shadow-pop); display: flex; flex-direction: column; }
+.k-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 18px var(--space-6); border-bottom: 1px solid var(--line); }
+.k-drawer-head h2 { margin: 0; font-size: 18px; line-height: 26px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.k-drawer-body { flex: 1; overflow: auto; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); }
+.k-drawer-foot { padding: var(--space-4) var(--space-6) var(--space-6); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: var(--space-3); background: var(--surface); }
+.k-close { width: 40px; height: 40px; border-radius: var(--radius-full); border: 0; background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.k-close:hover { background: var(--surface-muted); }
+.k-modal { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--surface); border-radius: var(--radius-xl); box-shadow: var(--shadow-pop); overflow: hidden; }
+.k-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); padding: var(--space-6) var(--space-6) 0; }
+.k-modal-head h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.01em; }
+.k-modal-head p { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+
+/* Mini proizvod (u panelu, korpi) */
+.k-mini { display: flex; gap: var(--space-4); align-items: flex-start; }
+.k-mini-img { width: 88px; height: 88px; flex: none; border-radius: var(--radius-md); background: var(--surface-subtle); overflow: hidden; position: relative; }
+.k-mini-img svg { width: 100%; height: 100%; display: block; }
+.k-mini-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.k-mini-title { margin: 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.k-mini-meta { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+
+/* Red u korpi */
+.k-line { display: grid; grid-template-columns: 112px 1fr auto; gap: var(--space-4); padding: var(--space-6) 0; border-top: 1px solid var(--line); align-items: start; }
+.k-line:first-child { border-top: 0; padding-top: 0; }
+.k-line-img { width: 112px; height: 112px; border-radius: var(--radius-lg); background: var(--surface-subtle); overflow: hidden; }
+.k-line-img svg { width: 100%; height: 100%; display: block; }
+.k-line-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.k-line-actions { display: flex; align-items: center; gap: var(--space-4); margin-top: 6px; }
+.k-line-price { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.k-textbtn { border: 0; background: none; padding: 0; font: inherit; font-size: 14px; font-weight: 500; color: var(--ink-secondary); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.k-textbtn:hover { color: var(--ink); text-decoration-color: var(--ink); }
+
+/* Napredak do besplatne dostave (samo ako Pavle potvrdi prag) */
+.k-progress { display: flex; flex-direction: column; gap: 8px; padding: 14px var(--space-4); background: var(--surface-subtle); border-radius: var(--radius-md); font-size: 14px; line-height: 20px; color: var(--ink-secondary); }
+.k-progress b { color: var(--ink); }
+.k-progress-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.k-progress-bar i { display: block; height: 100%; background: var(--success); border-radius: 3px; }
+
+/* Poruka */
+.k-note { display: flex; gap: var(--space-3); align-items: flex-start; padding: 14px var(--space-4); border-radius: var(--radius-md); font-size: 14px; line-height: 20px; }
+.k-note-success { background: var(--success-soft); color: var(--ink); }
+.k-note-success .k-ico { color: var(--success); }
+.k-note-info { background: var(--surface-subtle); color: var(--ink-secondary); }
+.k-note b { font-weight: 600; color: var(--ink); }
+
+/* Koraci porudžbine */
+.k-steps { display: flex; align-items: center; gap: var(--space-3); font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink-muted); }
+.k-step { display: inline-flex; align-items: center; gap: 8px; }
+.k-step i { width: 24px; height: 24px; border-radius: var(--radius-full); border: 1.5px solid var(--line-strong); display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 700; }
+.k-step.is-done { color: var(--ink-secondary); } .k-step.is-done i { background: var(--ink); border-color: var(--ink); color: #fff; }
+.k-step.is-on { color: var(--ink); font-weight: 600; } .k-step.is-on i { border: 2px solid var(--ink); color: var(--ink); }
+.k-step-sep { width: 32px; height: 1px; background: var(--line-strong); }
+
+/* Polja: grupa, select, telefon, čekboks */
+.k-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.k-form-grid .is-wide { grid-column: 1 / -1; }
+.k-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e1330' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; padding-right: 40px; }
+.k-phone { display: flex; align-items: stretch; height: 48px; border: 1px solid var(--line-strong); border-radius: var(--radius-md); overflow: hidden; }
+.k-phone span { display: flex; align-items: center; padding: 0 12px; background: var(--surface-subtle); border-right: 1px solid var(--line); font-weight: 600; font-size: 15px; }
+.k-phone input { flex: 1; border: 0; outline: none; font: inherit; font-size: 16px; padding: 0 14px; color: var(--ink); background: transparent; }
+.k-phone:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px var(--brand-soft); }
+.k-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 20px; color: var(--ink-secondary); cursor: pointer; }
+.k-check i { width: 20px; height: 20px; flex: none; border-radius: var(--radius-sm); border: 1.5px solid var(--line-strong); display: grid; place-items: center; margin-top: 0; }
+.k-check.is-on i { background: var(--ink); border-color: var(--ink); color: #fff; }
+.k-check.is-on i .k-ico { width: 14px; height: 14px; stroke-width: 2.5; }
+.k-optional { font-weight: 400; color: var(--ink-muted); }
+
+/* Tabovi i harmonika */
+.k-tabs { display: flex; gap: var(--space-6); border-bottom: 1px solid var(--line); }
+.k-tab { padding: 12px 0; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--ink-secondary); border-bottom: 2px solid transparent; margin-bottom: -1px; text-decoration: none; }
+.k-tab.is-on { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+.k-acc { border-top: 1px solid var(--line); }
+.k-acc:last-child { border-bottom: 1px solid var(--line); }
+.k-acc-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.k-acc-body { padding: 0 0 20px; font-size: 15px; line-height: 24px; color: var(--ink-secondary); }
+
+/* Tabela specifikacija */
+.k-specs { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.k-specs th, .k-specs td { text-align: left; padding: 12px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+.k-specs th { width: 38%; font-weight: 500; color: var(--ink-muted); background: var(--surface-subtle); }
+.k-specs tr:last-child th, .k-specs tr:last-child td { border-bottom: 1px solid var(--line); }
+
+/* Recenzije */
+.k-review-sum { display: flex; flex-direction: column; gap: 10px; }
+.k-review-big { font-size: 48px; line-height: 52px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.k-bars { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.k-bars div { display: grid; grid-template-columns: 14px 1fr 32px; gap: 10px; align-items: center; }
+.k-bars span.bar { height: 6px; border-radius: 3px; background: var(--surface-muted); overflow: hidden; }
+.k-bars span.bar i { display: block; height: 100%; background: var(--ink); }
+.k-review { padding: var(--space-6) 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.k-review-head { display: flex; gap: var(--space-3); align-items: center; font-size: 14px; }
+.k-review-head b { font-weight: 600; }
+.k-verified { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; font-weight: 600; color: var(--success); }
+.k-verified .k-ico { width: 14px; height: 14px; }
+.k-review p { margin: 0; font-size: 15px; line-height: 24px; color: var(--ink-secondary); max-width: 70ch; }
+.k-review-photos { display: flex; gap: 8px; }
+.k-review-photos div { width: 72px; height: 72px; border-radius: var(--radius-md); background: var(--surface-subtle); overflow: hidden; }
+.k-review-photos svg { width: 100%; height: 100%; }
+
+/* Kupi zajedno */
+.k-bundle { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.k-bundle-plus { color: var(--ink-muted); }
+.k-bundle-item { width: 120px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 18px; }
+.k-bundle-item .k-mini-img { width: 120px; height: 120px; }
+.k-bundle-total { margin-left: auto; display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; min-width: 240px; }
+
+/* Filteri */
+.k-filter { border-bottom: 1px solid var(--line); padding: var(--space-4) 0 var(--space-6); display: flex; flex-direction: column; gap: 12px; }
+.k-filter h4 { margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; display: flex; justify-content: space-between; }
+.k-range { display: flex; gap: 8px; align-items: center; }
+.k-range .k-input { height: 40px; font-size: 15px; }
+.k-active { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px 0 12px; border-radius: var(--radius-full); background: var(--surface-muted); font-size: 13px; font-weight: 500; }
+.k-active .k-ico { width: 14px; height: 14px; }
+
+/* Futer */
+.k-footer { background: var(--ink); color: #fff; }
+.k-footer a { color: rgba(255,255,255,.78); text-decoration: none; font-size: 14px; line-height: 20px; }
+.k-footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.k-footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1.3fr; gap: var(--space-8); padding: 56px 0 40px; }
+.k-footer h5 { margin: 0 0 14px; font-size: 14px; line-height: 20px; font-weight: 600; color: #fff; }
+.k-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.k-footer p { margin: 0; font-size: 14px; line-height: 22px; color: rgba(255,255,255,.78); }
+.k-footer .k-logo { color: #fff; }
+.k-footer .k-logo b { color: #8fa6ff; }
+.k-footer-promise { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid rgba(255,255,255,.14); }
+.k-footer-promise div { display: flex; gap: 12px; align-items: center; padding: 22px 0; font-size: 14px; font-weight: 600; }
+.k-footer-promise .k-ico { width: 22px; height: 22px; color: var(--deal); }
+.k-footer-news { display: flex; gap: 8px; margin-top: 12px; }
+.k-footer-news input { flex: 1; height: 44px; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,.4); background: transparent; color: #fff; font: inherit; font-size: 15px; padding: 0 12px; outline: none; }
+.k-footer-news input::placeholder { color: rgba(255,255,255,.75); }
+.k-footer-news input:focus { border-color: #fff; }
+.k-footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); padding: 20px 0; border-top: 1px solid rgba(255,255,255,.14); font-size: 13px; color: rgba(255,255,255,.75); }
+.k-pay { display: flex; gap: 8px; }
+.k-pay span { height: 28px; padding: 0 10px; border-radius: 6px; background: rgba(255,255,255,.1); display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; color: #fff; letter-spacing: .02em; }

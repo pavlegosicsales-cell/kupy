@@ -35,7 +35,11 @@ export function dodajUKorpu(slug: string, kolicina = 1) {
     localStorage.setItem(KLJUC, JSON.stringify(nove));
   } catch {}
   javi();
+  // kartica tog proizvoda na 1,5 s pozeleni sa kvačicom (DugmeUKorpu)
+  window.dispatchEvent(new CustomEvent(DOGADJAJ_DODATO, { detail: { slug: slug.split("|")[0] } }));
 }
+
+export const DOGADJAJ_DODATO = "kupy:dodato";
 
 function pretplati(l: () => void) {
   slusaoci.add(l);
