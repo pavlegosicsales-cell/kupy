@@ -8,6 +8,7 @@ import { AccountIcon } from "@/components/ui/account-icon";
 import { Pretraga } from "@/components/pretraga";
 import { KorpaBrojac } from "@/components/korpa-brojac";
 import { KupyLogo } from "@/components/logo";
+import { otvoriKorpu, otvoriPrijavu } from "@/lib/slojevi";
 import { cn } from "@/lib/utils";
 
 /*
@@ -16,9 +17,9 @@ import { cn } from "@/lib/utils";
  * senka pri skrolu i lime kvadratić kod "Akcije".
  */
 const linkovi = [
-  { href: "#kategorije", label: "Kategorije" },
-  { href: "#akcije", label: "Akcije", akcija: true },
-  { href: "#novo", label: "Novo" },
+  { href: "/kategorija/sve", label: "Kategorije" },
+  { href: "/kategorija/sve?ponuda=akcija", label: "Akcije", akcija: true },
+  { href: "/kategorija/sve?sort=popust", label: "Najbolje cene" },
 ];
 
 const link =
@@ -41,9 +42,9 @@ export function Zaglavlje() {
       )}
     >
       <div className="mx-auto flex h-14 w-full max-w-[1288px] items-center gap-5 px-4 md:h-16 md:px-6">
-        <a href="#kategorije" aria-label="Kategorije" className="-ml-1.5 -mr-3 grid size-9 place-items-center rounded-lg text-ink md:hidden">
+        <Link href="/kategorija/sve" aria-label="Kategorije" className="-ml-1.5 -mr-3 grid size-9 place-items-center rounded-lg text-ink md:hidden">
           <Menu className="size-5" strokeWidth={1.75} aria-hidden="true" />
-        </a>
+        </Link>
 
         <Link href="/" aria-label="Kupy, početna" className="shrink-0 rounded-lg">
           <KupyLogo mali />
@@ -53,10 +54,10 @@ export function Zaglavlje() {
           <ul className="flex items-center gap-1">
             {linkovi.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="flex items-center rounded-full px-3 py-1.5 text-[14px] font-medium text-ink transition-colors duration-150 ease-out hover:text-brand">
+                <Link href={l.href} className="flex items-center rounded-full px-3 py-1.5 text-[14px] font-medium text-ink transition-colors duration-150 ease-out hover:text-brand">
                   {l.akcija && <span aria-hidden="true" className="mr-1.5 size-2 rounded-[2px] bg-deal shadow-[inset_0_0_0_1px_rgba(14,19,48,.25)]" />}
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -65,12 +66,27 @@ export function Zaglavlje() {
         <Pretraga className="hidden flex-1 md:block lg:mx-4" />
 
         <div className="ml-auto flex items-center gap-1 md:ml-0">
-          <a href="/prijava" className={link}>
+          <a
+            href="/prijava"
+            className={link}
+            onClick={(e) => {
+              e.preventDefault();
+              otvoriPrijavu();
+            }}
+          >
             <AccountIcon size={20} aria-hidden="true" />
             <span className="hidden sm:inline">Prijavi se</span>
             <span className="sr-only sm:hidden">Prijavi se</span>
           </a>
-          <a href="/korpa" className={link}>
+          <a
+            href="/korpa"
+            className={link}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+              e.preventDefault();
+              otvoriKorpu();
+            }}
+          >
             <span className="relative">
               <KorpaIkona />
               <KorpaBrojac />

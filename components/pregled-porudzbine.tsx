@@ -1,0 +1,59 @@
+import { Check } from "lucide-react";
+import type { ReactNode } from "react";
+import { rsd, type zbir } from "@/lib/pregled";
+import { cn } from "@/lib/utils";
+
+/*
+ * Pregled porudžbine (Kupy OrderSummary): surface-subtle panel, proizvodi, popust, dostava, ukupno 24px 800,
+ * napomena, dugme (dolazi spolja), tri kratke garancije. Dostava je uvek broj (350 RSD je NACRT).
+ */
+export function PregledPorudzbine({
+  z,
+  dugme,
+  napomena = "PDV je uračunat u cenu.",
+  iznad,
+  className,
+}: {
+  z: ReturnType<typeof zbir>;
+  dugme?: ReactNode;
+  napomena?: string;
+  iznad?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("rounded-[14px] bg-surface-subtle p-5 md:p-6", className)}>
+      <h2 className="text-[18px] leading-[26px] font-bold text-ink">Pregled porudžbine</h2>
+      {iznad}
+      <dl className="mt-4 space-y-2 text-[15px] leading-[22px]">
+        <div className="flex justify-between text-ink-secondary">
+          <dt>Proizvodi ({z.komada})</dt>
+          <dd className="tabular-nums text-ink">{rsd(z.bezPopusta)}</dd>
+        </div>
+        {z.popust > 0 && (
+          <div className="flex justify-between text-ink-secondary">
+            <dt>Popust</dt>
+            <dd className="tabular-nums font-semibold text-success">−{rsd(z.popust)}</dd>
+          </div>
+        )}
+        <div className="flex justify-between text-ink-secondary">
+          <dt>Dostava</dt>
+          <dd className="tabular-nums text-ink">{rsd(z.dostava)}</dd>
+        </div>
+        <div className="flex items-baseline justify-between border-t border-line pt-3">
+          <dt className="text-[16px] font-semibold text-ink">Ukupno</dt>
+          <dd className="text-[24px] leading-[30px] font-extrabold tracking-[-0.01em] text-ink tabular-nums">{rsd(z.ukupno)}</dd>
+        </div>
+      </dl>
+      <p className="mt-1 text-right text-[13px] leading-[18px] text-ink-muted">{napomena}</p>
+      {dugme && <div className="mt-5">{dugme}</div>}
+      <ul className="mt-5 space-y-2 text-[14px] leading-5 text-ink-secondary">
+        {["Plaćaš kuriru kad paket stigne", "Roba je već u Srbiji, bez carine", "14 dana za odustanak"].map((t) => (
+          <li key={t} className="flex items-center gap-2">
+            <Check className="size-4 shrink-0 text-success" strokeWidth={2} aria-hidden="true" />
+            {t}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

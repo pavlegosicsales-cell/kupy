@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { BocnaKorpa } from "@/components/bocna-korpa";
 import { IzborOpcija } from "@/components/izbor-opcija";
+import { Prijava } from "@/components/prijava";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -27,6 +29,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         {children}
         <IzborOpcija />
+        <BocnaKorpa />
+        <Prijava />
       </body>
     </html>
   );

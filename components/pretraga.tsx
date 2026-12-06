@@ -16,7 +16,7 @@ export function Pretraga({ className }: { className?: string }) {
 
   return (
     <form
-      action="/pretraga"
+      action="/kategorija/sve"
       role="search"
       className={cn("min-w-0", className)}
       onFocus={() => setAktivna(true)}
@@ -66,7 +66,7 @@ export function Pretraga({ className }: { className?: string }) {
           <button
             type="submit"
             aria-label="Traži"
-            className="grid size-8 shrink-0 place-items-center rounded-full bg-plava text-white transition-[background-color,transform] duration-150 ease-out hover:bg-plava-tamnija active:scale-[0.95]"
+            className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-plava text-white transition-[background-color,transform] duration-150 ease-out hover:bg-plava-tamnija active:scale-[0.95]"
           >
             <Search className="size-4" aria-hidden="true" />
           </button>

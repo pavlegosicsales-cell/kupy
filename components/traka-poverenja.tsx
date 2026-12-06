@@ -13,7 +13,7 @@ const stavke = [
 
 export function TrakaPoverenja() {
   return (
-    <section aria-label="Zašto Kupy" className="mx-auto w-full max-w-[1288px] px-4 md:px-6">
+    <section id="kako-radi" aria-label="Zašto Kupy" className="scroll-mt-32 mx-auto w-full max-w-[1288px] px-4 md:px-6">
       <ul className="grid grid-cols-2 overflow-hidden rounded-[14px] border border-line lg:grid-cols-4">
         {stavke.map(({ Ikona, naslov, opis }, i) => (
           <li
