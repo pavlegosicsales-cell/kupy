@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, User } from "lucide-react";
+import { Menu } from "lucide-react";
 import { KorpaIkona } from "@/components/korpa-ikona";
+import { AccountIcon } from "@/components/ui/account-icon";
 import { Pretraga } from "@/components/pretraga";
 import { KorpaBrojac } from "@/components/korpa-brojac";
 import { KupyLogo } from "@/components/logo";
 import { cn } from "@/lib/utils";
 
 /*
- * Header (Kupy Header): beo, 72px, linija line ispod; senka shadow-sticky tek kad se skroluje.
- * Linkovi 15px 500 ink-secondary, hover ink + linija 2px; "Akcije" ima lime kvadratić 8px.
- * Nalog i Korpa: ikonica 22px iznad labele 12px. Telefon: meni, logo, nalog i korpa u redu 56px, pretraga ispod.
+ * Header. Veličine su kao pre dizajn sistema (Pavle 06.12.): visina 56/64px, logo mali, linkovi 14px,
+ * ikonice 20px sa natpisom pored, pretraga popunjava prostor. Iz dizajn sistema ostaju linija ispod,
+ * senka pri skrolu i lime kvadratić kod "Akcije".
  */
 const linkovi = [
   { href: "#kategorije", label: "Kategorije" },
@@ -20,8 +21,8 @@ const linkovi = [
   { href: "#novo", label: "Novo" },
 ];
 
-const dugmeGlave =
-  "relative inline-flex min-w-10 flex-col md:min-w-14 items-center gap-0.5 rounded-[10px] px-2 py-1.5 text-[12px] leading-4 font-medium text-ink transition-colors duration-150 ease-out hover:bg-surface-muted";
+const link =
+  "flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[14px] font-medium text-ink transition-colors duration-150 ease-out hover:text-brand";
 
 export function Zaglavlje() {
   const [skrolovano, setSkrolovano] = useState(false);
@@ -39,23 +40,20 @@ export function Zaglavlje() {
         skrolovano && "shadow-sticky",
       )}
     >
-      <div className="mx-auto flex h-14 w-full max-w-[1288px] items-center gap-2 px-4 md:h-[72px] md:gap-6 md:px-6">
-        <a href="#kategorije" aria-label="Kategorije" className="-ml-2 grid size-10 place-items-center rounded-[10px] text-ink hover:bg-surface-muted md:hidden">
-          <Menu className="size-[22px]" strokeWidth={1.75} aria-hidden="true" />
+      <div className="mx-auto flex h-14 w-full max-w-[1288px] items-center gap-5 px-4 md:h-16 md:px-6">
+        <a href="#kategorije" aria-label="Kategorije" className="-ml-1.5 -mr-3 grid size-9 place-items-center rounded-lg text-ink md:hidden">
+          <Menu className="size-5" strokeWidth={1.75} aria-hidden="true" />
         </a>
 
-        <Link href="/" aria-label="Kupy, početna" className="shrink-0 rounded-[10px]">
+        <Link href="/" aria-label="Kupy, početna" className="shrink-0 rounded-lg">
           <KupyLogo mali />
         </Link>
 
         <nav aria-label="Glavna navigacija" className="hidden lg:block">
-          <ul className="flex items-center gap-6">
+          <ul className="flex items-center gap-1">
             {linkovi.map((l) => (
               <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="inline-flex items-center border-b-2 border-transparent py-1.5 text-[15px] font-medium text-ink-secondary transition-colors duration-150 ease-out hover:border-ink hover:text-ink"
-                >
+                <a href={l.href} className="flex items-center rounded-full px-3 py-1.5 text-[14px] font-medium text-ink transition-colors duration-150 ease-out hover:text-brand">
                   {l.akcija && <span aria-hidden="true" className="mr-1.5 size-2 rounded-[2px] bg-deal shadow-[inset_0_0_0_1px_rgba(14,19,48,.25)]" />}
                   {l.label}
                 </a>
@@ -64,23 +62,25 @@ export function Zaglavlje() {
           </ul>
         </nav>
 
-        <Pretraga className="hidden max-w-[560px] flex-1 md:block" />
+        <Pretraga className="hidden flex-1 md:block lg:mx-4" />
 
-        <div className="ml-auto flex items-center gap-1 md:gap-2">
-          <a href="/prijava" className={dugmeGlave}>
-            <User className="size-[22px]" strokeWidth={1.75} aria-hidden="true" />
-            <span className="hidden md:inline">Prijavi se</span>
-            <span className="sr-only md:hidden">Prijavi se</span>
+        <div className="ml-auto flex items-center gap-1 md:ml-0">
+          <a href="/prijava" className={link}>
+            <AccountIcon size={20} aria-hidden="true" />
+            <span className="hidden sm:inline">Prijavi se</span>
+            <span className="sr-only sm:hidden">Prijavi se</span>
           </a>
-          <a href="/korpa" className={dugmeGlave}>
-            <KorpaIkona />
-            <KorpaBrojac />
-            <span className="hidden md:inline">Korpa</span>
-            <span className="sr-only md:hidden">Korpa</span>
+          <a href="/korpa" className={link}>
+            <span className="relative">
+              <KorpaIkona />
+              <KorpaBrojac />
+            </span>
+            <span className="hidden sm:inline">Korpa</span>
+            <span className="sr-only sm:hidden">Korpa</span>
           </a>
         </div>
       </div>
-      <div className="px-4 pb-3 md:hidden">
+      <div className="px-4 pb-2.5 md:hidden">
         <Pretraga />
       </div>
     </header>

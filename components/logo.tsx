@@ -25,10 +25,10 @@ export function KupyLogo({
 }) {
   return (
     <span className={cn("inline-flex items-center", mali ? "gap-1.5" : "gap-2", className)}>
-      <KupyZnak className={mali ? "size-[30px]" : "size-9"} />
+      <KupyZnak className={mali ? "size-7" : "size-9"} />
       <span
         className={cn(
-          mali ? "text-[26px]" : "text-[1.75rem]",
+          mali ? "text-[1.375rem]" : "text-[1.75rem]",
           "leading-none font-extrabold tracking-[-0.04em]",
           tamnaPodloga ? "text-white" : "text-tamna",
         )}

@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCartIcon } from "@/components/ui/shopping-cart-icon";
 import { DOGADJAJ_SLETANJE } from "@/lib/leti-u-korpu";
 
-/** Ikona korpe u zaglavlju (Lucide 22px, stroke 1.75): cilj leta ([data-korpa-cilj]); kad proizvod sleti, korpa se zaklati. */
+/** Ikona korpe u zaglavlju: cilj leta ([data-korpa-cilj]); kad proizvod sleti, korpa se zaklati. */
 export function KorpaIkona() {
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -14,12 +14,12 @@ export function KorpaIkona() {
       ref.current?.animate(
         [
           { transform: "scale(1) rotate(0)" },
-          { transform: "scale(1.18) rotate(-12deg)", offset: 0.25 },
-          { transform: "scale(1.08) rotate(8deg)", offset: 0.5 },
-          { transform: "scale(1.03) rotate(-4deg)", offset: 0.75 },
+          { transform: "scale(1.22) rotate(-14deg)", offset: 0.25 },
+          { transform: "scale(1.1) rotate(10deg)", offset: 0.5 },
+          { transform: "scale(1.04) rotate(-5deg)", offset: 0.75 },
           { transform: "scale(1) rotate(0)" },
         ],
-        { duration: 480, easing: "cubic-bezier(0.23,1,0.32,1)" },
+        { duration: 520, easing: "cubic-bezier(0.23,1,0.32,1)" },
       );
     };
     window.addEventListener(DOGADJAJ_SLETANJE, naSletanje);
@@ -28,7 +28,7 @@ export function KorpaIkona() {
 
   return (
     <span ref={ref} data-korpa-cilj className="inline-grid origin-bottom">
-      <ShoppingCart className="size-[22px]" strokeWidth={1.75} aria-hidden="true" />
+      <ShoppingCartIcon size={20} aria-hidden="true" />
     </span>
   );
 }
