@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* Kupy dizajn sistem: boje iz brend lista (brend/kupy-finalni-logo.png) */
+@theme {
+  --color-plava: #2f5bff;
+  --color-plava-tamnija: #1f45e0;
+  --color-tamna: #0e1330;
+  --color-svetla: #eef2ff;
+  --color-limeta: #c6ff3d;
+  --color-limeta-tamnija: #b2ec22;
+  --color-siva: #6b7194;
+  --color-pozadina: #f5f5f5; /* svetlo siva pozadina za deo sa proizvodima */
+
+  /* tokeni koje koriste shadcn / fumadocs komponente (banner.tsx) */
+  --color-background: #ffffff;
+  --color-foreground: #0e1330;
+  --color-primary: #2f5bff;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #eef2ff;
+  --color-secondary-foreground: #0e1330;
+  --color-accent: #eef2ff;
+  --color-accent-foreground: #0e1330;
+  --color-destructive: #e5373f;
+  --color-destructive-foreground: #ffffff;
+  --color-input: #d6ddf5;
+  --color-ring: #2f5bff;
+  --color-fd-background: #0e1330;
+  --color-fd-secondary: #eef2ff;
+  --color-fd-muted-foreground: #ffffff;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Tipografska skala (Kupy tipografija, 04.12.2026). Bez sufiksa = telefon, "-d" = desktop. */
+  --text-display: 32px;
+  --text-display--line-height: 36px;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 800;
+  --text-display-d: 48px;
+  --text-display-d--line-height: 52px;
+  --text-display-d--letter-spacing: -0.02em;
+  --text-display-d--font-weight: 800;
+
+  --text-h1: 22px;
+  --text-h1--line-height: 28px;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h1--font-weight: 700;
+  --text-h1-d: 28px;
+  --text-h1-d--line-height: 34px;
+  --text-h1-d--letter-spacing: -0.01em;
+  --text-h1-d--font-weight: 700;
+
+  --text-h2: 20px;
+  --text-h2--line-height: 26px;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 700;
+  --text-h2-d: 24px;
+  --text-h2-d--line-height: 30px;
+  --text-h2-d--letter-spacing: -0.01em;
+  --text-h2-d--font-weight: 700;
+
+  --text-h3: 17px;
+  --text-h3--line-height: 24px;
+  --text-h3--font-weight: 600;
+  --text-h3-d: 18px;
+  --text-h3-d--line-height: 26px;
+  --text-h3-d--font-weight: 600;
+
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body-d: 16px;
+  --text-body-d--line-height: 26px;
+
+  --text-card: 14px;
+  --text-card--line-height: 20px;
+  --text-card--font-weight: 500;
+  --text-card-d: 15px;
+  --text-card-d--line-height: 22px;
+  --text-card-d--font-weight: 500;
+
+  --text-price-lg: 28px;
+  --text-price-lg--line-height: 32px;
+  --text-price-lg--letter-spacing: -0.01em;
+  --text-price-lg--font-weight: 800;
+  --text-price-lg-d: 36px;
+  --text-price-lg-d--line-height: 40px;
+  --text-price-lg-d--letter-spacing: -0.01em;
+  --text-price-lg-d--font-weight: 800;
+
+  --text-price: 21px;
+  --text-price--line-height: 26px;
+  --text-price--letter-spacing: -0.01em;
+  --text-price--font-weight: 800;
+  --text-price-d: 24px;
+  --text-price-d--line-height: 30px;
+  --text-price-d--letter-spacing: -0.01em;
+  --text-price-d--font-weight: 800;
+
+  --text-button: 16px;
+  --text-button--line-height: 20px;
+  --text-button--font-weight: 700;
+
+  --text-meta: 13px;
+  --text-meta--line-height: 18px;
+  --text-meta--font-weight: 500;
+
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--letter-spacing: 0.01em;
+  --text-caption--font-weight: 400;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background: var(--color-limeta);
+    color: var(--color-tamna);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-plava);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes kupy-pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
