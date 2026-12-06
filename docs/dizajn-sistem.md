@@ -84,10 +84,14 @@ Sve slike proizvoda 1:1, proizvod centriran, ista svetlo siva pozadina, isto sve
 
 ## Redosled rada
 1. Tokeni, font, ikonice; traka na vrhu, header, hero, kartice i sekcija proizvoda (bez menjanja rasporeda). **Gotovo 06.12.2026.**
-2. Bočni panel „Izaberi opcije" i bočna korpa.
-3. Stranica proizvoda `/proizvod/[slug]`.
-4. Stranica korpe, porudžbina i potvrda.
-5. Stranica kategorije sa filterima.
-6. Prijava telefonom i futer.
+2. Bočni panel „Izaberi opcije" i bočna korpa. **Gotovo 06.12.2026.**
+3. Stranica proizvoda `/proizvod/[slug]`. **Gotovo 06.12.2026.**
+4. Stranica korpe, porudžbina i potvrda. **Gotovo 06.12.2026.**
+5. Stranica kategorije sa filterima. **Gotovo 06.12.2026.**
+6. Prijava telefonom i futer. **Gotovo 06.12.2026.**
 
 Posle svakog koraka: snimak na telefonu i računaru.
+
+Telefon je prioritet (Pavle 06.12.): uzor su najbolje mobilne prodavnice (Zalando, Amazon, Temu). Donja traka Početna/Kategorije/Korpa/Nalog, kompaktan baner, zalepljeno dugme na proizvodu i korpi.
+
+Nacrti koji čekaju Pavla: dostava 350 RSD, kartica i IPS ("Uskoro"), slanje porudžbine (sada samo u pregledaču), prijava telefonom (nije uključena), Viber prijava, strane pomoći u futeru, podaci firme.

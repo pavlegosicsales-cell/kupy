@@ -150,10 +150,10 @@ export function BanerSlajder() {
               aria-hidden={i !== aktivan}
               className="grid w-full shrink-0 snap-start grid-rows-[auto_1fr] bg-surface-subtle md:h-[400px] md:grid-cols-2 md:grid-rows-1"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#e9ecf1] md:order-2 md:aspect-auto md:h-full">
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#e9ecf1] md:order-2 md:aspect-auto md:h-full">
                 <SlikaSlajda s={s} />
               </div>
-              <div className="flex flex-col items-start justify-center gap-3 p-5 md:gap-4 md:p-12">
+              <div className="flex flex-col items-start justify-center gap-2.5 p-4 md:gap-4 md:p-12">
                 {s.akcija ? (
                   <span className="inline-flex h-6 items-center rounded-[6px] bg-deal px-2 text-[12px] leading-4 font-bold text-ink">{s.akcija}</span>
                 ) : (
@@ -166,7 +166,7 @@ export function BanerSlajder() {
                   <span className="block">{s.naslov[0]}</span>
                   <span className="block text-brand">{s.naslov[1]}</span>
                 </h2>
-                <p className="max-w-[40ch] text-[16px] leading-6 text-ink-secondary md:text-[17px] md:leading-[26px]">{s.tekst}</p>
+                <p className="line-clamp-2 max-w-[40ch] text-[15px] leading-[22px] text-ink-secondary md:line-clamp-none md:text-[17px] md:leading-[26px]">{s.tekst}</p>
                 <div className="mt-1 flex w-full flex-col gap-3 md:mt-2 md:w-auto md:flex-row md:items-center">
                   <a
                     href={s.href}
