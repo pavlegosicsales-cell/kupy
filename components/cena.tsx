@@ -3,29 +3,28 @@ import { cn } from "@/lib/utils";
 const broj = (n: number) => n.toLocaleString("sr-RS", { maximumFractionDigits: 0 });
 
 /**
- * Cena (Kupy Price): uvek ink, 800, tabelarne cifre, "1.890 RSD" sa nedeljivim razmakom.
- * "RSD" ~60% veličine u 600. Nikad plava ni crvena.
+ * Cena (OneThing "$49.00"): Manrope 600, crna, tabelarne cifre, "1.890 RSD". "RSD" manji.
  */
 export function Cena({ iznos, velika = false, className }: { iznos: number; velika?: boolean; className?: string }) {
   return (
     <span
       className={cn(
-        "whitespace-nowrap text-ink tabular-nums",
+        "whitespace-nowrap font-display tracking-[-0.02em] text-ink tabular-nums",
         velika ? "text-price-lg md:text-price-lg-d" : "text-price md:text-price-d",
         className,
       )}
     >
       {broj(iznos)}
       {" "}
-      <span className={cn("font-semibold tracking-normal", velika ? "text-[0.56em]" : "text-[12px]")}>RSD</span>
+      <span className={cn("font-semibold tracking-normal", velika ? "text-[0.5em]" : "text-[12px]")}>RSD</span>
     </span>
   );
 }
 
-/** Stara cena: 13px 500, precrtana, ink-faint. Samo na beloj podlozi. */
+/** Stara cena (OneThing "$60.00"): Manrope 600, crna 30%, precrtana. */
 export function StaraCena({ iznos, className }: { iznos: number; className?: string }) {
   return (
-    <span className={cn("whitespace-nowrap text-[13px] leading-[18px] font-medium text-ink-faint line-through tabular-nums", className)}>
+    <span className={cn("whitespace-nowrap font-display text-[13px] leading-[18px] font-semibold text-ink-faint line-through tabular-nums", className)}>
       {broj(iznos)}
       {" "}RSD
     </span>
@@ -42,12 +41,12 @@ export function CenaRed({ iznos, stara, className }: { iznos: number; stara?: nu
   );
 }
 
-/** Bedž popusta (Kupy Badge "deal"): 24px, radius 6, 12px 700, "−24%" pravim minusom. Bez tačkice, bez pilule. */
+/** Bedž popusta: plava pilula (boja trake na vrhu), beli 12px 600, "−24%" pravim minusom. */
 export function BedzPopusta({ procenat, className }: { procenat: number; className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center rounded-[6px] bg-deal px-2 text-[12px] leading-4 font-bold tracking-[0.01em] text-ink tabular-nums",
+        "inline-flex h-6 items-center rounded-full bg-deal px-2.5 text-[12px] leading-4 font-semibold text-white tabular-nums",
         className,
       )}
     >
@@ -56,7 +55,7 @@ export function BedzPopusta({ procenat, className }: { procenat: number; classNa
   );
 }
 
-/** Rok isporuke (Kupy eta): zeleno, 13px 500, kamion 16px. */
+/** Rok isporuke: zeleno, 13px 500, kamion 16px (funkcionalna informacija, ostaje zelena). */
 export function RokIsporuke({ className, children = "Stiže za 1–2 dana" }: { className?: string; children?: React.ReactNode }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5 text-[13px] leading-[18px] font-medium text-success", className)}>

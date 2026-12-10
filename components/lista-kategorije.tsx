@@ -82,8 +82,8 @@ export function ListaKategorije({ slug, naslov }: { slug: string; naslov: string
 
   return (
     <main className="flex-1 pb-16 md:pb-24">
-      <div className="mx-auto w-full max-w-[1288px] px-4 md:px-6">
-        <nav aria-label="Putanja" className="py-3 md:py-5">
+      <div className="kontejner">
+        <nav aria-label="Putanja" className="py-4 md:py-6">
           <ol className="flex items-center gap-1 text-[13px] text-ink-muted">
             <li>
               <Link href="/" className="hover:text-ink hover:underline">
@@ -107,10 +107,10 @@ export function ListaKategorije({ slug, naslov }: { slug: string; naslov: string
           <div>
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h1 className="text-[24px] leading-[30px] font-bold tracking-[-0.015em] text-ink md:text-[32px] md:leading-10">
+                <h1 className="text-[36px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink md:text-[40px]">
                   {upit ? `Rezultati za „${upit}"` : naslov}
                 </h1>
-                <p className="mt-1 text-[14px] text-ink-muted tabular-nums">{brojProizvoda(rezultat.length)}</p>
+                <p className="mt-1.5 text-[15px] text-ink-secondary tabular-nums">{brojProizvoda(rezultat.length)}</p>
               </div>
               <label className="hidden items-center gap-2 text-[14px] text-ink-secondary lg:flex">
                 Sortiraj
@@ -136,7 +136,7 @@ export function ListaKategorije({ slug, naslov }: { slug: string; naslov: string
                     <button
                       type="button"
                       onClick={a.ukloni}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-surface-muted pl-3 pr-2 text-[13px] font-medium text-ink hover:bg-line"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-full bg-accent-soft pl-3.5 pr-2.5 text-[13px] font-medium text-ink hover:bg-brand-soft"
                     >
                       {a.oznaka}
                       <X className="size-3.5" strokeWidth={2} aria-label="Ukloni filter" />
@@ -144,7 +144,7 @@ export function ListaKategorije({ slug, naslov }: { slug: string; naslov: string
                   </li>
                 ))}
                 <li>
-                  <button type="button" onClick={() => router.replace(put, { scroll: false })} className="h-8 px-2 text-[13px] font-medium text-brand hover:underline">
+                  <button type="button" onClick={() => router.replace(put, { scroll: false })} className="h-8 px-2 text-[13px] font-medium text-ink underline decoration-ink/25 underline-offset-[3px] hover:decoration-ink">
                     Obriši sve
                   </button>
                 </li>
@@ -152,8 +152,8 @@ export function ListaKategorije({ slug, naslov }: { slug: string; naslov: string
             )}
 
             {rezultat.length === 0 ? (
-              <div className="mt-6 rounded-[20px] bg-surface-subtle px-6 py-14 text-center">
-                <p className="text-[18px] font-bold text-ink">{slug === "sve" || aktivni.length ? "Nema proizvoda za ove filtere" : "Ova kategorija se puni uskoro"}</p>
+              <div className="mt-6 rounded-[25px] bg-[linear-gradient(0deg,#def6ff_-3%,#fff_81.59%,#def6ff_105%)] px-6 py-14 text-center">
+                <p className="font-display text-[25px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink">{slug === "sve" || aktivni.length ? "Nema proizvoda za ove filtere" : "Ova kategorija se puni uskoro"}</p>
                 <p className="mt-1 text-[15px] text-ink-muted">
                   {aktivni.length ? "Probaj sa manje filtera ili drugom rečju." : "Roba za ovu kategoriju stiže u magacin. Pogledaj ostatak ponude."}
                 </p>
@@ -198,7 +198,7 @@ function brojProizvoda(n: number) {
 function SortSelect({ id, vrednost, promeni }: { id?: string; vrednost: string; promeni: (v: string) => void }) {
   return (
     <div className="relative">
-      <select id={id} value={vrednost} onChange={(e) => promeni(e.target.value)} className={cn(poljeKlase, "!h-10 appearance-none pr-9 text-[15px] font-medium lg:w-[200px]")}>
+      <select id={id} value={vrednost} onChange={(e) => promeni(e.target.value)} className={cn(poljeKlase, "!h-[35px] !rounded-full appearance-none pl-4 pr-9 text-[14px] font-medium lg:w-[200px]")}>
         {sortovi.map((s) => (
           <option key={s.v} value={s.v}>
             {s.n}
@@ -215,7 +215,7 @@ function Cekboks({ izabran, naziv, broj, naKlik, href }: { izabran: boolean; naz
     <>
       <span
         aria-hidden="true"
-        className={cn("grid size-5 shrink-0 place-items-center rounded-[5px] border", izabran ? "border-ink bg-ink text-white" : "border-line-strong bg-surface")}
+        className={cn("grid size-5 shrink-0 place-items-center rounded-[6px] border", izabran ? "border-ink bg-ink text-white" : "border-line-strong bg-surface")}
       >
         {izabran && <Check className="size-3.5" strokeWidth={3} />}
       </span>
@@ -237,7 +237,7 @@ function Cekboks({ izabran, naziv, broj, naKlik, href }: { izabran: boolean; naz
 
 function Filteri({ slug, q, promeni }: { slug: string; q: URLSearchParams; promeni: (f: (p: URLSearchParams) => void) => void }) {
   const izabrane = q.getAll("kat");
-  const naslov = "mb-2 text-[14px] font-semibold uppercase tracking-[0.04em] text-ink-secondary";
+  const naslov = "mb-2 font-display text-[18px] font-semibold tracking-[-0.02em] text-ink";
   return (
     <div className="space-y-6">
       <fieldset>

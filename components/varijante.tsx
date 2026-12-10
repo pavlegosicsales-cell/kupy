@@ -21,10 +21,10 @@ export function Varijante({
   const jeBoja = o.vrednosti.some((v) => v.boja);
   return (
     <fieldset className={className}>
-      <legend className="mb-2.5 text-[14px] leading-5 text-ink">
+      <legend className="mb-2.5 text-[15px] leading-5 text-ink">
         <span className="font-semibold">{o.naziv}:</span> {vrednost}
       </legend>
-      <div className="flex flex-wrap gap-2">
+      <div className={cn(jeBoja ? "flex flex-wrap gap-2" : "flex flex-col gap-2 rounded-[15px] bg-surface-subtle p-2.5")}>
         {o.vrednosti.map((v) => {
           const aktivna = v.oznaka === vrednost;
           return (
@@ -43,22 +43,27 @@ export function Varijante({
                 <span
                   className={cn(
                     "grid size-11 place-items-center rounded-full border bg-surface transition-colors duration-150 ease-out peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand",
-                    aktivna ? "border-2 border-ink" : "border-line-strong hover:border-ink",
-                    v.nemaNaStanju && "border-dashed opacity-50 hover:border-line-strong",
+                    aktivna ? "border-2 border-ink" : "border-line hover:border-ink/40",
+                    v.nemaNaStanju && "border-dashed opacity-50 hover:border-line",
                   )}
                 >
-                  <span className="size-8 rounded-full shadow-[inset_0_0_0_1px_rgba(14,19,48,0.14)]" style={{ background: v.boja }} />
+                  <span className="size-8 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,0.1)]" style={{ background: v.boja }} />
                   {v.nemaNaStanju && <span className="absolute h-px w-9 rotate-45 bg-ink/60" aria-hidden="true" />}
                 </span>
               ) : (
+                /* OneThing birač: izabrano belo (radius 12) sa crnom tačkom, ostalo providno */
                 <span
                   className={cn(
-                    "flex h-11 min-w-11 items-center justify-center rounded-[10px] border px-3.5 text-[15px] font-medium tabular-nums transition-colors duration-150 ease-out peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand",
-                    aktivna ? "border-2 border-ink px-[13px] font-semibold text-ink" : "border-line-strong text-ink hover:border-ink",
-                    v.nemaNaStanju && "border-dashed bg-surface-subtle text-ink-muted line-through hover:border-line-strong",
+                    "flex items-center gap-4 rounded-[12px] p-[15px] text-[16px] transition-colors duration-200 ease-out peer-focus-visible:outline-2 peer-focus-visible:outline-brand",
+                    aktivna ? "bg-surface font-medium text-ink" : "bg-transparent text-ink-secondary hover:bg-white/60",
+                    v.nemaNaStanju && "text-ink-faint hover:bg-transparent",
                   )}
                 >
-                  {v.oznaka}
+                  <span aria-hidden="true" className={cn("grid size-5 shrink-0 place-items-center rounded-full border", aktivna ? "border-ink" : "border-ink/25 bg-surface")}>
+                    {aktivna && <span className="size-3 rounded-full bg-ink" />}
+                  </span>
+                  <span className="flex-1">{v.oznaka}</span>
+                  {v.nemaNaStanju && <span className="text-[13px]">Nema na stanju</span>}
                 </span>
               )}
             </label>

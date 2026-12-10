@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * Fokus: okvir ink + prsten 3px brand-soft. Greška: okvir danger + rečenica šta da uradi.
  */
 export const poljeKlase =
-  "h-12 w-full rounded-[10px] border border-line-strong bg-surface px-3.5 text-[16px] text-ink placeholder:text-ink-faint transition-[border-color,box-shadow] duration-150 ease-out focus:border-ink focus:shadow-[0_0_0_3px_var(--color-brand-soft)] focus:outline-none aria-[invalid=true]:border-danger";
+  "h-[51px] w-full rounded-[12px] border border-transparent bg-surface-subtle px-4 text-[16px] text-ink placeholder:text-ink-faint transition-[border-color,box-shadow] duration-150 ease-out focus:border-ink focus:bg-surface focus:shadow-none focus:outline-none aria-[invalid=true]:border-danger";
 
 export function Polje({
   labela,

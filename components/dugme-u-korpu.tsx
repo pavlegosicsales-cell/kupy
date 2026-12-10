@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, ShoppingCart } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import { otvoriIzbor } from "@/lib/izbor";
 import { DOGADJAJ_DODATO } from "@/lib/korpa";
 import { smanjenoKretanje } from "@/lib/leti-u-korpu";
@@ -9,8 +9,8 @@ import type { Proizvod } from "@/lib/proizvodi";
 import { cn } from "@/lib/utils";
 
 /*
- * Dugme korpe na kartici (Kupy icon button): 40×40, radius 10, belo sa okvirom line, ikonica ink.
- * Hover: puni se u brand. Klik: kratak pritisak pa panel "Izaberi opcije".
+ * Dugme korpe na kartici: crni krug 36px sa belim "+" (OneThing crni krug sa strelicom na mini kartici).
+ * Klik: kratak pritisak pa panel "Izaberi opcije".
  * Kad se proizvod doda u korpu: 1,5 s zeleno sa kvačicom, pa nazad.
  */
 export function DugmeUKorpu({ p, className }: { p: Proizvod; className?: string }) {
@@ -53,17 +53,17 @@ export function DugmeUKorpu({ p, className }: { p: Proizvod; className?: string 
       aria-haspopup="dialog"
       onClick={klik}
       className={cn(
-        "grid size-10 place-items-center rounded-[10px] border transition-[background-color,border-color,color] duration-150 ease-out",
+        "grid size-9 place-items-center rounded-full transition-[background-color,color,transform] duration-200 ease-out",
         dodato
-          ? "border-success bg-success text-white"
-          : "border-line bg-surface text-ink hover:border-brand hover:bg-brand hover:text-white",
+          ? "bg-success text-white"
+          : "bg-ink text-white hover:scale-105 hover:bg-ink/80",
         className,
       )}
     >
       {dodato ? (
-        <Check className="size-5" strokeWidth={2} aria-hidden="true" />
+        <Check className="size-[18px]" strokeWidth={2} aria-hidden="true" />
       ) : (
-        <ShoppingCart className="size-5" strokeWidth={1.75} aria-hidden="true" />
+        <Plus className="size-[18px]" strokeWidth={2} aria-hidden="true" />
       )}
     </button>
   );

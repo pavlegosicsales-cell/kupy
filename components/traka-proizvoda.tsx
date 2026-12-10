@@ -19,20 +19,20 @@ export function TrakaProizvoda({
   vidiSve?: string | null;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-naslov`} className="mx-auto w-full max-w-[1288px] scroll-mt-32 px-4 md:px-6">
-      <div className="mb-4 flex items-baseline justify-between gap-4 md:mb-6">
-        <h2 id={`${id}-naslov`} className="text-h2 text-ink md:text-h2-d">
+    <section id={id} aria-labelledby={`${id}-naslov`} className="kontejner scroll-mt-32">
+      <div className="mb-6 flex items-end justify-between gap-4 md:mb-10">
+        <h2 id={`${id}-naslov`} className="text-[28px] leading-[1.2] font-semibold md:text-[36px] lg:text-[40px]">
           {naslov}
         </h2>
         {vidiSve && (
-        <Link href={vidiSve} className="inline-flex items-center gap-1 text-[14px] font-medium text-brand underline-offset-[3px] hover:text-brand-hover hover:underline md:text-[16px]">
+        <Link href={vidiSve} className="inline-flex items-center gap-1 whitespace-nowrap text-[14px] font-medium text-ink hover:opacity-60 md:text-[15px]">
           Vidi sve
           <ChevronRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
         </Link>
         )}
       </div>
 
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-6 md:gap-y-8 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-4">
         {proizvodi.map((p) => (
           <li key={p.slug}>
             <KarticaProizvoda p={p} />

@@ -46,7 +46,7 @@ function Sadrzaj({ dodato, zatvori }: { dodato?: string; zatvori: Zatvori }) {
 
       <div className="flex-1 overflow-y-auto px-5 py-4 md:px-6">
         {dodato && (
-          <p className="mb-4 flex items-start gap-2 rounded-[10px] bg-success-soft px-3 py-2.5 text-[14px] leading-5 text-success" role="status">
+          <p className="mb-4 flex items-start gap-2 rounded-[12px] bg-success-soft px-3 py-2.5 text-[14px] leading-5 text-success" role="status">
             <Check className="mt-px size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>
               <strong className="font-semibold">Dodato u korpu.</strong> <span className="text-ink-secondary">{dodato}</span>
@@ -56,16 +56,16 @@ function Sadrzaj({ dodato, zatvori }: { dodato?: string; zatvori: Zatvori }) {
 
         {r.length === 0 ? (
           <div className="py-10 text-center">
-            <p className="text-[16px] font-semibold text-ink">Korpa je prazna</p>
+            <p className="font-display text-[22px] font-semibold tracking-[-0.02em] text-ink">Korpa je prazna</p>
             <p className="mt-1 text-[14px] text-ink-muted">Dodaj nešto iz ponude i pojaviće se ovde.</p>
             <button type="button" onClick={() => zatvori()} className={`${dugme.secondary} mt-5`}>
               Pogledaj ponudu
             </button>
           </div>
         ) : (
-          <ul className="divide-y divide-line">
+          <ul className="space-y-2 rounded-[15px] bg-surface-subtle p-2">
             {r.map((x) => (
-              <li key={x.kljuc} className="flex gap-3 py-3 first:pt-0">
+              <li key={x.kljuc} className="flex gap-3 rounded-[12px] bg-surface p-2.5">
                 <Link href={`/proizvod/${x.p.slug}`} onClick={() => zatvori()} className="shrink-0">
                   <SlikaProizvoda p={x.p} velicina="size-16" sizes="64px" />
                 </Link>
@@ -84,8 +84,8 @@ function Sadrzaj({ dodato, zatvori }: { dodato?: string; zatvori: Zatvori }) {
         )}
 
         {r.length > 0 && predlozi.length > 0 && (
-          <section className="mt-5 border-t border-line pt-4" aria-labelledby="uz-ovo">
-            <h3 id="uz-ovo" className="text-[14px] leading-5 font-semibold text-ink">
+          <section className="mt-6" aria-labelledby="uz-ovo">
+            <h3 id="uz-ovo" className="text-[18px] leading-6 font-semibold text-ink">
               Često se kupuje uz ovo
             </h3>
             <ul className="mt-3 space-y-3">
@@ -100,7 +100,7 @@ function Sadrzaj({ dodato, zatvori }: { dodato?: string; zatvori: Zatvori }) {
                     type="button"
                     aria-label={`Dodaj u korpu: ${p.naziv}`}
                     onClick={() => (p.opcije?.length ? zatvori(() => otvoriIzbor(p, null)) : dodajUKorpu(kljucStavke(p, podrazumevaneOpcije(p))))}
-                    className="grid size-9 shrink-0 place-items-center rounded-[10px] border border-line text-ink transition-colors duration-150 ease-out hover:border-brand hover:bg-brand hover:text-white"
+                    className="grid size-[30px] shrink-0 place-items-center rounded-full bg-ink text-white transition-[transform,background-color] duration-150 ease-out hover:bg-brand active:scale-[0.94]"
                   >
                     <Plus className="size-4" strokeWidth={1.75} aria-hidden="true" />
                   </button>
@@ -124,7 +124,7 @@ function Sadrzaj({ dodato, zatvori }: { dodato?: string; zatvori: Zatvori }) {
             </div>
             <div className="flex items-baseline justify-between border-t border-line pt-3">
               <dt className="text-[16px] font-semibold text-ink">Ukupno</dt>
-              <dd className="text-[24px] leading-[30px] font-extrabold tracking-[-0.01em] text-ink tabular-nums">{rsd(z.ukupno)}</dd>
+              <dd className="font-display text-[25px] leading-[30px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{rsd(z.ukupno)}</dd>
             </div>
           </dl>
           <Link href="/porudzbina" onClick={() => zatvori()} className={`${dugme.primary} w-full`}>

@@ -21,11 +21,11 @@ export function Kolicina({
   className?: string;
 }) {
   const dugme = cn(
-    "grid place-items-center rounded-[9px] text-ink transition-colors duration-150 ease-out hover:bg-surface-muted disabled:text-ink-muted disabled:opacity-40 disabled:hover:bg-transparent",
-    mali ? "size-[34px]" : "size-[46px]",
+    "grid place-items-center rounded-full text-ink transition-colors duration-150 ease-out hover:bg-black/5 disabled:text-ink-muted disabled:opacity-40 disabled:hover:bg-transparent",
+    mali ? "size-[34px]" : "size-[51px]",
   );
   return (
-    <div role="group" aria-label={oznaka} className={cn("inline-flex shrink-0 items-center rounded-[10px] border border-line-strong bg-surface", className)}>
+    <div role="group" aria-label={oznaka} className={cn("inline-flex shrink-0 items-center rounded-full bg-surface-subtle", className)}>
       <button type="button" aria-label="Smanji količinu" disabled={vrednost <= min} onClick={() => promeni(vrednost - 1)} className={dugme}>
         <Minus className="size-4" strokeWidth={1.75} aria-hidden="true" />
       </button>

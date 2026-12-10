@@ -25,7 +25,7 @@ export function PotvrdaPorudzbine() {
   if (!p)
     return (
       <main className="mx-auto w-full max-w-[560px] flex-1 px-4 py-16 text-center">
-        <h1 className="text-[24px] font-bold text-ink">Nema skorašnje porudžbine</h1>
+        <h1 className="text-[36px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink">Nema skorašnje porudžbine</h1>
         <Link href="/" className={`${dugme.primary} mt-6`}>
           Na početnu
         </Link>
@@ -40,20 +40,20 @@ export function PotvrdaPorudzbine() {
   ];
 
   return (
-    <main className="mx-auto w-full max-w-[640px] flex-1 px-4 pb-16 pt-10 md:pt-16">
+    <main className="flex-1 bg-[linear-gradient(0deg,#fff_60%,#def6ff_100%)] px-[25px] pb-16 pt-12 md:pt-20"><div className="mx-auto w-full max-w-[640px]">
       <div className="text-center">
-        <span className="mx-auto grid size-16 place-items-center rounded-full bg-success-soft">
-          <Check className="size-8 text-success" strokeWidth={2.25} aria-hidden="true" />
+        <span className="mx-auto grid size-16 place-items-center rounded-full bg-ink">
+          <Check className="size-8 text-white" strokeWidth={2.25} aria-hidden="true" />
         </span>
-        <h1 className="mt-5 text-[26px] leading-8 font-bold tracking-[-0.015em] text-ink md:text-[32px] md:leading-10">Hvala, {p.ime}! Porudžbina je primljena.</h1>
-        <p className="mt-2 text-[15px] text-ink-muted">
+        <h1 className="mt-6 text-[36px] leading-[1.15] font-bold tracking-[-0.03em] text-ink md:text-[54px]">Hvala, {p.ime}! Porudžbina je primljena.</h1>
+        <p className="mt-3 text-[16px] text-ink-secondary">
           Broj porudžbine <strong className="font-semibold text-ink tabular-nums">{p.broj}</strong>
         </p>
       </div>
 
-      <ol className="mt-8 divide-y divide-line rounded-[14px] border border-line">
+      <ol className="mt-10 space-y-2.5 rounded-[15px] bg-surface-subtle p-2.5">
         {koraci.map(({ ikona: Ikona, naslov, tekst }) => (
-          <li key={naslov} className="flex items-start gap-3 px-4 py-4">
+          <li key={naslov} className="flex items-start gap-3 rounded-[12px] bg-surface p-[15px]">
             <Ikona className="mt-0.5 size-5 shrink-0 text-ink" strokeWidth={1.75} aria-hidden="true" />
             <div>
               <p className="text-[15px] leading-[22px] font-semibold text-ink">{naslov}</p>
@@ -63,7 +63,7 @@ export function PotvrdaPorudzbine() {
         ))}
       </ol>
 
-      <div className="mt-6 rounded-[14px] bg-surface-subtle p-5">
+      <div className="mt-6 rounded-[25px] bg-surface-subtle p-5 md:p-[30px]">
         <ul className="space-y-3">
           {r.map((x) => (
             <li key={x.kljuc} className="flex items-center gap-3">
@@ -76,9 +76,9 @@ export function PotvrdaPorudzbine() {
             </li>
           ))}
         </ul>
-        <div className="mt-4 flex items-baseline justify-between border-t border-line pt-4">
+        <div className="mt-4 flex items-baseline justify-between border-t border-white pt-4">
           <span className="text-[16px] font-semibold text-ink">Ukupno sa dostavom</span>
-          <span className="text-[22px] font-extrabold text-ink tabular-nums">{rsd(p.ukupno)}</span>
+          <span className="font-display text-[25px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{rsd(p.ukupno)}</span>
         </div>
         <p className="mt-1 text-[13px] text-ink-muted">
           Dostava: {p.ulica}, {p.postanski} {p.grad.trim()}
@@ -89,6 +89,7 @@ export function PotvrdaPorudzbine() {
         Nastavi kupovinu
       </Link>
       <p className="mt-4 text-center text-[14px] text-ink-muted">Pitanje? Piši nam na Viber ili pozovi, radnim danima.</p>
+      </div>
     </main>
   );
 }

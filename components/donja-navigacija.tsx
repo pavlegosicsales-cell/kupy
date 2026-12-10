@@ -25,10 +25,10 @@ export function DonjaNavigacija() {
 
   return (
     <>
-      <div aria-hidden="true" className="h-[calc(56px+env(safe-area-inset-bottom))] bg-ink md:hidden" />
+      <div aria-hidden="true" className="h-[calc(56px+env(safe-area-inset-bottom))] bg-surface md:hidden" />
       <nav
         aria-label="Brza navigacija"
-        className="fixed inset-x-0 bottom-0 z-30 flex h-[calc(56px+env(safe-area-inset-bottom))] border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 flex h-[calc(56px+env(safe-area-inset-bottom))] border-t border-line bg-white/80 pb-[env(safe-area-inset-bottom)] backdrop-blur-[10px] md:hidden"
       >
         <Link href="/" className={stavka(put === "/")} aria-current={put === "/" ? "page" : undefined}>
           <House className={ikona} strokeWidth={put === "/" ? 2 : 1.75} aria-hidden="true" />
@@ -42,7 +42,7 @@ export function DonjaNavigacija() {
           <span className="relative">
             <ShoppingCart className={ikona} strokeWidth={1.75} aria-hidden="true" />
             {broj > 0 && (
-              <span className="absolute -right-2 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] leading-none font-bold text-white tabular-nums">
+              <span className="absolute -right-2 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[10px] leading-none font-semibold text-white ring-2 ring-white tabular-nums">
                 {broj}
               </span>
             )}

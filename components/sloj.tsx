@@ -94,17 +94,17 @@ export function Sloj({
         <div
           key={otvoren}
           className={cn(
-            "absolute inset-x-0 bottom-0 flex max-h-[90dvh] flex-col rounded-t-[20px] bg-surface shadow-pop",
+            "absolute inset-x-0 bottom-0 flex max-h-[90dvh] flex-col rounded-t-[25px] bg-surface shadow-pop",
             "transition-[translate,scale,opacity] duration-[340ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
             "starting:translate-y-full group-data-[zatvara=true]:translate-y-full group-data-[zatvara=true]:duration-200",
             vrsta === "panel"
               ? cn(
-                  "md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:rounded-none",
+                  "md:inset-y-2.5 md:left-auto md:right-2.5 md:max-h-none md:rounded-[25px]",
                   "md:starting:translate-x-full md:starting:translate-y-0 md:group-data-[zatvara=true]:translate-x-full md:group-data-[zatvara=true]:translate-y-0",
                   sirina,
                 )
               : cn(
-                  "md:inset-auto md:left-1/2 md:top-1/2 md:max-h-[90dvh] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[20px]",
+                  "md:inset-auto md:left-1/2 md:top-1/2 md:max-h-[90dvh] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[25px]",
                   "md:starting:-translate-y-1/2 md:starting:scale-95 md:starting:opacity-0 md:group-data-[zatvara=true]:-translate-y-1/2 md:group-data-[zatvara=true]:scale-95 md:group-data-[zatvara=true]:opacity-0",
                   sirina,
                 ),
@@ -123,7 +123,7 @@ export function SlojGlava({ id, naslov, zatvori, podnaslov, bezLinije }: { id: s
   return (
     <div className={cn("flex shrink-0 items-start justify-between gap-4 px-5 py-3 md:px-6 md:py-4", !bezLinije && "border-b border-line")}>
       <div className="min-w-0 pt-1.5">
-        <h2 id={id} className="text-[18px] leading-[26px] font-bold text-ink">
+        <h2 id={id} className="text-[22px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink">
           {naslov}
         </h2>
         {podnaslov && <p className="mt-0.5 text-[14px] leading-5 text-ink-muted">{podnaslov}</p>}
@@ -132,7 +132,7 @@ export function SlojGlava({ id, naslov, zatvori, podnaslov, bezLinije }: { id: s
         type="button"
         aria-label="Zatvori"
         onClick={() => zatvori()}
-        className="-mr-2 grid size-10 shrink-0 place-items-center rounded-full text-ink transition-colors duration-150 ease-out hover:bg-surface-muted"
+        className="-mr-1 grid size-10 shrink-0 place-items-center rounded-full bg-surface-subtle text-ink transition-colors duration-150 ease-out hover:bg-surface-muted"
       >
         <X className="size-5" strokeWidth={1.75} aria-hidden="true" />
       </button>

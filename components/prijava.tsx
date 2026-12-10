@@ -66,8 +66,8 @@ export function PrijavaForma() {
       </form>
 
       {poslato && (
-        <p role="status" className="mt-3 flex items-start gap-2 rounded-[10px] bg-surface-subtle px-3 py-2.5 text-[14px] leading-5 text-ink-secondary">
-          <Info className="mt-0.5 size-4 shrink-0 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />
+        <p role="status" className="mt-3 flex items-start gap-2 rounded-[12px] bg-accent-soft px-3 py-2.5 text-[14px] leading-5 text-ink-secondary">
+          <Info className="mt-0.5 size-4 shrink-0 text-accent" strokeWidth={1.75} aria-hidden="true" />
           Prijava još nije uključena. Do tada naruči bez naloga, kurir te zove na broj iz porudžbine.
         </p>
       )}

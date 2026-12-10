@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export function SlikaProizvoda({ p, velicina, className, sizes = "112px" }: { p: Proizvod; velicina?: string; className?: string; sizes?: string }) {
   const [nema, setNema] = useState(false);
   return (
-    <div className={cn("relative shrink-0 overflow-hidden rounded-[10px] bg-surface-subtle", velicina, className)}>
+    <div className={cn("relative shrink-0 overflow-hidden rounded-[12px] bg-surface-subtle", velicina, className)}>
       {nema ? (
         <div className="grid h-full place-items-center">
           <KupyZnak className="size-1/2 opacity-80" />

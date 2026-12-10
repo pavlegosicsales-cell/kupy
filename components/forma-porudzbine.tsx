@@ -58,7 +58,7 @@ export function FormaPorudzbine() {
   if (r.length === 0)
     return (
       <main className="mx-auto w-full max-w-[560px] flex-1 px-4 py-16 text-center">
-        <h1 className="text-[24px] font-bold text-ink">Korpa je prazna</h1>
+        <h1 className="text-[36px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink">Korpa je prazna</h1>
         <p className="mt-2 text-[15px] text-ink-muted">Dodaj proizvod u korpu pa se vrati na porudžbinu.</p>
         <Link href="/kategorija/sve" className={`${dugme.primary} mt-6`}>
           Pogledaj ponudu
@@ -92,19 +92,19 @@ export function FormaPorudzbine() {
     router.push("/porudzbina/primljena");
   };
 
-  const naslovSekcije = "text-[18px] leading-[26px] font-bold text-ink";
+  const naslovSekcije = "font-display text-[22px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink md:text-[25px]";
 
   return (
     <main className="flex-1 bg-surface pb-16">
-      <form noValidate onSubmit={posalji} className="mx-auto grid w-full max-w-[1288px] gap-8 px-4 pt-6 md:px-6 md:pt-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12">
-        <div className="space-y-8">
-          <h1 className="text-[24px] leading-[30px] font-bold tracking-[-0.015em] text-ink md:text-[32px] md:leading-10">Dostava i plaćanje</h1>
+      <form noValidate onSubmit={posalji} className="kontejner grid gap-8 pt-8 md:pt-14 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-14">
+        <div className="space-y-10">
+          <h1 className="text-[36px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink md:text-[54px]">Dostava i plaćanje</h1>
 
           <section aria-labelledby="adresa-naslov">
             <h2 id="adresa-naslov" className={naslovSekcije}>
               Kome i gde šaljemo
             </h2>
-            <p className="mt-1 text-[14px] text-ink-muted">Nalog nije potreban. Kurir zove na ovaj broj pre dostave.</p>
+            <p className="mt-1.5 text-[15px] leading-[1.5] text-ink-secondary">Nalog nije potreban. Kurir zove na ovaj broj pre dostave.</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <Polje labela="Ime" autoComplete="given-name" {...polje("ime")} />
               <Polje labela="Prezime" autoComplete="family-name" {...polje("prezime")} />
@@ -151,7 +151,7 @@ export function FormaPorudzbine() {
               <input type="checkbox" checked={viber} onChange={(e) => setViber(e.target.checked)} className="peer sr-only" />
               <span
                 aria-hidden="true"
-                className="mt-px grid size-5 shrink-0 place-items-center rounded-[5px] border border-line-strong bg-surface text-white peer-checked:border-ink peer-checked:bg-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand"
+                className="mt-px grid size-5 shrink-0 place-items-center rounded-[6px] border border-line-strong bg-surface text-white peer-checked:border-ink peer-checked:bg-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand"
               >
                 {viber && <Check className="size-3.5" strokeWidth={3} />}
               </span>
@@ -163,11 +163,11 @@ export function FormaPorudzbine() {
             <h2 id="placanje-naslov" className={naslovSekcije}>
               Način plaćanja
             </h2>
-            <div className="mt-4 space-y-3" role="radiogroup" aria-labelledby="placanje-naslov">
-              <label className="flex cursor-pointer items-center gap-4 rounded-[14px] border-2 border-ink bg-surface p-4">
+            <div className="mt-4 space-y-2.5 rounded-[15px] bg-surface-subtle p-2.5" role="radiogroup" aria-labelledby="placanje-naslov">
+              <label className="flex cursor-pointer items-center gap-4 rounded-[12px] bg-surface p-[15px] shadow-[0_1px_2px_rgb(0_0_0/0.06)]">
                 <input type="radio" name="placanje" defaultChecked className="peer sr-only" />
-                <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-ink">
-                  <span className="size-2.5 rounded-full bg-ink" />
+                <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-full border border-ink">
+                  <span className="size-3 rounded-full bg-ink" />
                 </span>
                 <Banknote className="size-6 shrink-0 text-ink" strokeWidth={1.75} aria-hidden="true" />
                 <span className="min-w-0">
@@ -179,14 +179,14 @@ export function FormaPorudzbine() {
                 { ikona: CreditCard, naslov: "Platnom karticom", opis: "Visa, Mastercard, Dina" },
                 { ikona: QrCode, naslov: "IPS skeniraj i plati", opis: "Iz aplikacije tvoje banke" },
               ].map(({ ikona: Ikona, naslov, opis }) => (
-                <div key={naslov} aria-disabled="true" className="flex items-center gap-4 rounded-[14px] border border-line bg-surface-subtle p-4 opacity-70">
-                  <span aria-hidden="true" className="size-5 shrink-0 rounded-full border-2 border-line-strong" />
+                <div key={naslov} aria-disabled="true" className="flex items-center gap-4 rounded-[12px] p-[15px] opacity-70">
+                  <span aria-hidden="true" className="size-5 shrink-0 rounded-full border border-line-strong bg-surface" />
                   <Ikona className="size-6 shrink-0 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="block text-[16px] font-semibold text-ink-secondary">{naslov}</span>
                     <span className="block text-[14px] leading-5 text-ink-muted">{opis}</span>
                   </span>
-                  <span className="rounded-[6px] bg-surface-muted px-2 py-0.5 text-[12px] font-semibold text-ink-muted">Uskoro</span>
+                  <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[12px] font-medium text-accent">Uskoro</span>
                 </div>
               ))}
             </div>
@@ -199,7 +199,7 @@ export function FormaPorudzbine() {
               z={z}
               napomena="Ovo je konačan iznos. Kurir neće tražiti ništa više."
               iznad={
-                <ul className="mt-4 space-y-3 border-b border-line pb-4">
+                <ul className="mt-4 space-y-3 border-b border-white pb-4">
                   {r.map((x) => (
                     <li key={x.kljuc} className="flex items-center gap-3">
                       <div className="relative">

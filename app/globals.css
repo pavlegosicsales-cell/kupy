@@ -2,30 +2,37 @@
 
 /* Kupy dizajn sistem: boje iz brend lista (brend/kupy-finalni-logo.png) */
 @theme {
-  /* Kupy dizajn sistem (Kupy/tokens.css, uputstvo docs/dizajn-sistem.md) */
+  /*
+   * Kupy dizajn od 10.12.2026: kopija vizuelnog jezika onething.framer.ai
+   * (research/2026-12-10-onething-teardown.md). Crno na belom, sive kartice #F7F7F7, plava traka #015AFD,
+   * svetloplavi gradijenti, crna dugmad pilule, Manrope naslovi, Switzer tekst.
+   */
   --color-surface: #ffffff;
-  --color-surface-subtle: #f6f7f9; /* pločice slika, hero panel, sažetak, futer; nikad cela sekcija */
-  --color-surface-muted: #eef0f3; /* hover redova i čipova */
-  --color-line: #e3e6ec;
-  --color-line-strong: #80879f; /* okvir polja, stepera, varijanti */
-  --color-ink: #0e1330;
-  --color-ink-secondary: #3a3f5c;
-  --color-ink-muted: #5b6180;
-  --color-ink-faint: #6b7194; /* samo stara cena */
-  --color-brand: #2f5bff; /* samo radnja: glavno dugme, link, fokus; najviše ~10% ekrana */
-  --color-brand-hover: #2443d6;
-  --color-brand-soft: #eef2ff;
-  --color-deal: #c6ff3d; /* samo popust: bedž, ušteda, kvadratić kod Akcija */
+  --color-surface-subtle: #f7f7f7; /* sive kartice: FAQ, birač, mini proizvod, pločice slika */
+  --color-surface-muted: #efefef;
+  --color-line: #ebebeb;
+  --color-line-strong: #c9c9c9;
+  --color-ink: #000000;
+  --color-ink-secondary: rgb(0 0 0 / 0.7);
+  --color-ink-muted: rgb(0 0 0 / 0.55);
+  --color-ink-faint: rgb(0 0 0 / 0.35); /* precrtana cena */
+  --color-brand: #015afd; /* plava traka, linkovi, fokus */
+  --color-brand-hover: #0047d1;
+  --color-brand-soft: #def6ff; /* svetloplava: hero gradijent, etikete */
+  --color-sky: #d9f7ff; /* sekcija "Šta dobijaš" */
+  --color-accent: #008bfc; /* progres, tačke, tekst etikete */
+  --color-accent-soft: rgb(0 147 252 / 0.1); /* pozadina etikete "Korak 1" */
+  --color-deal: #015afd; /* popust: plava pilula sa belim tekstom */
   --color-success: #0b7a47;
   --color-success-soft: #e8f6ee;
   --color-danger: #c42b2b;
 
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-  --shadow-sticky: 0 1px 0 #e3e6ec, 0 4px 12px rgba(14, 19, 48, 0.04);
-  --shadow-pop: 0 12px 32px rgba(14, 19, 48, 0.14), 0 2px 6px rgba(14, 19, 48, 0.06);
+  --radius-md: 12px;
+  --radius-lg: 15px;
+  --radius-xl: 25px;
+  --shadow-sticky: 0 1px 0 rgb(0 0 0 / 0.06);
+  --shadow-pop: 0 20px 50px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.06);
 
   /* stara imena, ostavljena kao prečice na nove vrednosti */
   --color-plava: var(--color-brand);
@@ -38,40 +45,41 @@
 
   /* tokeni koje koriste shadcn / fumadocs komponente */
   --color-background: #ffffff;
-  --color-foreground: #0e1330;
-  --color-primary: #2f5bff;
+  --color-foreground: #000000;
+  --color-primary: #015afd;
   --color-primary-foreground: #ffffff;
-  --color-ring: #2f5bff;
+  --color-ring: #015afd;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), "Switzer", ui-sans-serif, system-ui, sans-serif;
 
   /* Tipografska skala (Kupy tipografija, 04.12.2026). Bez sufiksa = telefon, "-d" = desktop. */
-  --text-display: 32px;
-  --text-display--line-height: 36px;
-  --text-display--letter-spacing: -0.025em;
-  --text-display--font-weight: 800;
-  --text-display-d: 48px;
-  --text-display-d--line-height: 52px;
-  --text-display-d--letter-spacing: -0.025em;
-  --text-display-d--font-weight: 800;
+  --text-display: 36px;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 700;
+  --text-display-d: 65px;
+  --text-display-d--line-height: 1.1;
+  --text-display-d--letter-spacing: -0.03em;
+  --text-display-d--font-weight: 700;
 
-  --text-h1: 22px;
-  --text-h1--line-height: 28px;
-  --text-h1--letter-spacing: -0.015em;
-  --text-h1--font-weight: 700;
-  --text-h1-d: 28px;
-  --text-h1-d--line-height: 34px;
-  --text-h1-d--letter-spacing: -0.015em;
-  --text-h1-d--font-weight: 700;
+  --text-h1: 28px;
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 600;
+  --text-h1-d: 40px;
+  --text-h1-d--line-height: 1.2;
+  --text-h1-d--letter-spacing: -0.02em;
+  --text-h1-d--font-weight: 600;
 
-  --text-h2: 20px;
-  --text-h2--line-height: 26px;
-  --text-h2--letter-spacing: -0.01em;
-  --text-h2--font-weight: 700;
-  --text-h2-d: 24px;
-  --text-h2-d--line-height: 30px;
-  --text-h2-d--letter-spacing: -0.01em;
-  --text-h2-d--font-weight: 700;
+  --text-h2: 28px;
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 600;
+  --text-h2-d: 40px;
+  --text-h2-d--line-height: 1.2;
+  --text-h2-d--letter-spacing: -0.02em;
+  --text-h2-d--font-weight: 600;
 
   --text-h3: 17px;
   --text-h3--line-height: 24px;
@@ -95,24 +103,24 @@
   --text-price-lg: 28px;
   --text-price-lg--line-height: 32px;
   --text-price-lg--letter-spacing: -0.01em;
-  --text-price-lg--font-weight: 800;
+  --text-price-lg--font-weight: 600;
   --text-price-lg-d: 36px;
   --text-price-lg-d--line-height: 40px;
   --text-price-lg-d--letter-spacing: -0.02em;
-  --text-price-lg-d--font-weight: 800;
+  --text-price-lg-d--font-weight: 600;
 
-  --text-price: 18px;
+  --text-price: 17px;
   --text-price--line-height: 22px;
   --text-price--letter-spacing: -0.01em;
-  --text-price--font-weight: 800;
-  --text-price-d: 20px;
+  --text-price--font-weight: 600;
+  --text-price-d: 18px;
   --text-price-d--line-height: 24px;
   --text-price-d--letter-spacing: -0.01em;
-  --text-price-d--font-weight: 800;
+  --text-price-d--font-weight: 600;
 
   --text-button: 16px;
   --text-button--line-height: 20px;
-  --text-button--font-weight: 600;
+  --text-button--font-weight: 500;
 
   --text-meta: 13px;
   --text-meta--line-height: 18px;
@@ -133,7 +141,12 @@
     background: var(--color-surface);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "cv11" 1, "ss01" 1;
+  }
+
+  /* naslovi: Manrope 600, zbijeno (OneThing H2 -0.02em) */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 
   ::selection {
@@ -151,6 +164,45 @@
   0% { transform: scale(0.6); }
   60% { transform: scale(1.15); }
   100% { transform: scale(1); }
+}
+
+/* kontejner (OneThing: sadržaj 1200px, sa strane 60px desktop / 25px telefon) */
+@utility kontejner {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1320px;
+  padding-inline: 25px;
+  @media (width >= 64rem) {
+    padding-inline: 60px;
+  }
+}
+
+/* ulazna animacija (OneThing appear: opacity .001 → 1, y 40 → 0, spring bounce .2) */
+@layer base {
+  [data-pojava] {
+    opacity: 0.001;
+    translate: 0 var(--od, 40px);
+    transition:
+      opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 1.4s cubic-bezier(0.25, 1.25, 0.4, 1);
+    transition-delay: var(--kasni, 0s);
+  }
+  [data-pojava="da"] {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-pojava] {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+/* beskonačna traka (OneThing Ticker): sadržaj je dupliran, pomera se za pola širine */
+@keyframes kupy-traka {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -13,8 +13,8 @@ export function KasaGlava() {
   const put = usePathname();
   const tren = put.endsWith("/primljena") ? 2 : 1;
   return (
-    <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex h-14 w-full max-w-[1288px] items-center gap-4 px-4 md:h-16 md:px-6">
+    <header className="sticky top-0 z-30 border-b border-line bg-white/75 backdrop-blur-[5px]">
+      <div className="kontejner flex h-[65px] items-center gap-4">
         <Link href="/" aria-label="Kupy, početna" className="shrink-0 rounded-lg">
           <KupyLogo mali />
         </Link>
@@ -29,7 +29,7 @@ export function KasaGlava() {
                 <span
                   className={cn(
                     "grid size-6 place-items-center rounded-full text-[12px] font-bold tabular-nums",
-                    i < tren ? "bg-ink text-white" : i === tren ? "bg-brand text-white" : "border border-line-strong text-ink-muted",
+                    i < tren ? "bg-ink text-white" : i === tren ? "bg-brand text-white" : "bg-surface-subtle text-ink-muted",
                   )}
                 >
                   {i < tren ? <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" /> : i + 1}

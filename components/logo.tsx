@@ -38,3 +38,19 @@ export function KupyLogo({
     </span>
   );
 }
+
+/**
+ * Samo kutija iz znaka (bez plavog kvadrata), za lebdeće predmete u heru.
+ * Boje iz znaka: limeta gore, bela i svetloplava strana, plava traka.
+ */
+export function KupyPaket({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  return (
+    <svg viewBox="0 0 100 106" className={className} style={style} aria-hidden="true">
+      <path d="M50 4 L96 28 L50 52 L4 28 Z" fill="#C6FF3D" />
+      <path d="M4 28 L50 52 V102 L4 78 Z" fill="#F2F5FF" />
+      <path d="M96 28 L50 52 V102 L96 78 Z" fill="#C9D5FF" />
+      <path d="M27 16 L73 40 V58" stroke="#2F5BFF" strokeWidth="7" fill="none" strokeLinejoin="round" />
+      <path d="M50 52 V102" stroke="#2F5BFF" strokeOpacity=".12" strokeWidth="1" />
+    </svg>
+  );
+}
